@@ -23,9 +23,7 @@ def needs_pascal_compat() -> bool:
         return forced != "0"
     if not torch.cuda.is_available():
         return False
-    return any(
-        torch.cuda.get_device_capability(i) <= PASCAL_MAX_CAPABILITY for i in range(torch.cuda.device_count())
-    )
+    return any(torch.cuda.get_device_capability(i) <= PASCAL_MAX_CAPABILITY for i in range(torch.cuda.device_count()))
 
 
 def apply() -> bool:
