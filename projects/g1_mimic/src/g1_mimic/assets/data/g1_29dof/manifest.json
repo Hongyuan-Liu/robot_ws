@@ -1,0 +1,601 @@
+{
+  "source_repository": "https://huggingface.co/datasets/unitreerobotics/unitree_model",
+  "source_commit": "323e350252b9c3aee9c40acbfdad84f6ce46a5ac",
+  "source_asset_status": "",
+  "files": {
+    "g1_29dof_rev_1_0.usd": {
+      "sha256": "cfed730bb043c42708260f25bf3bdf49ac80deed5d5a49384721b8e01059a96e",
+      "bytes": 1603
+    },
+    "configuration/g1_29dof_rev_1_0_base.usd": {
+      "sha256": "d9768c942783ae0932f0c3db3558d5283b9a93ba0e561d15d8984f548aa2a65d",
+      "bytes": 28337485
+    },
+    "configuration/g1_29dof_rev_1_0_physics.usd": {
+      "sha256": "cde4ff0378183e4e2063df1fdcad4060df8247eaf1da777f45e2adea0b6dde22",
+      "bytes": 10366
+    },
+    "configuration/g1_29dof_rev_1_0_sensor.usd": {
+      "sha256": "5115364b53bffbb37007af0fd1038336679b66abdae134bc87d0fca9829f9b60",
+      "bytes": 656
+    }
+  },
+  "default_prim": "/g1_29dof_rev_1_0",
+  "meters_per_unit": 1.0,
+  "up_axis": "Z",
+  "external_assets": [],
+  "runtime_shader_dependencies": [
+    "OmniPBR.mdl"
+  ],
+  "articulation_roots": [
+    "/g1_29dof_rev_1_0/pelvis"
+  ],
+  "mesh_count": 50,
+  "num_bodies": 30,
+  "num_joints": 29,
+  "mass_kg": 33.341142036020756,
+  "bodies": [
+    {
+      "name": "pelvis",
+      "mass_kg": 3.813999891281128,
+      "diagonal_inertia_kg_m2": [
+        0.010554885491728783,
+        0.009314781986176968,
+        0.007918496616184711
+      ]
+    },
+    {
+      "name": "left_hip_pitch_link",
+      "mass_kg": 1.350000023841858,
+      "diagonal_inertia_kg_m2": [
+        0.0018151651602238417,
+        0.0015342169208452106,
+        0.0011621179291978478
+      ]
+    },
+    {
+      "name": "left_hip_roll_link",
+      "mass_kg": 1.5199999809265137,
+      "diagonal_inertia_kg_m2": [
+        0.0025498594623059034,
+        0.002411691937595606,
+        0.0014875484630465508
+      ]
+    },
+    {
+      "name": "left_hip_yaw_link",
+      "mass_kg": 1.7020000219345093,
+      "diagonal_inertia_kg_m2": [
+        0.00717574916779995,
+        0.007761657703667879,
+        0.0016013936838135123
+      ]
+    },
+    {
+      "name": "left_knee_link",
+      "mass_kg": 1.9320000410079956,
+      "diagonal_inertia_kg_m2": [
+        0.011277774348855019,
+        0.011380440555512905,
+        0.001464584725908935
+      ]
+    },
+    {
+      "name": "left_ankle_pitch_link",
+      "mass_kg": 0.07400000095367432,
+      "diagonal_inertia_kg_m2": [
+        6.919497536728159e-06,
+        1.8900000213761814e-05,
+        1.4080503206059802e-05
+      ]
+    },
+    {
+      "name": "left_ankle_roll_link",
+      "mass_kg": 0.6079999804496765,
+      "diagonal_inertia_kg_m2": [
+        0.0002176214475184679,
+        0.0016160998493432999,
+        0.00167217873968184
+      ]
+    },
+    {
+      "name": "right_hip_pitch_link",
+      "mass_kg": 1.350000023841858,
+      "diagonal_inertia_kg_m2": [
+        0.0018151651602238417,
+        0.0015342169208452106,
+        0.0011621179291978478
+      ]
+    },
+    {
+      "name": "right_hip_roll_link",
+      "mass_kg": 1.5199999809265137,
+      "diagonal_inertia_kg_m2": [
+        0.0025498594623059034,
+        0.002411691937595606,
+        0.0014875484630465508
+      ]
+    },
+    {
+      "name": "right_hip_yaw_link",
+      "mass_kg": 1.7020000219345093,
+      "diagonal_inertia_kg_m2": [
+        0.00717574916779995,
+        0.007761657703667879,
+        0.0016013936838135123
+      ]
+    },
+    {
+      "name": "right_knee_link",
+      "mass_kg": 1.9320000410079956,
+      "diagonal_inertia_kg_m2": [
+        0.01137395016849041,
+        0.011284329928457737,
+        0.0014645212795585394
+      ]
+    },
+    {
+      "name": "right_ankle_pitch_link",
+      "mass_kg": 0.07400000095367432,
+      "diagonal_inertia_kg_m2": [
+        6.919497536728159e-06,
+        1.8900000213761814e-05,
+        1.4080503206059802e-05
+      ]
+    },
+    {
+      "name": "right_ankle_roll_link",
+      "mass_kg": 0.6079999804496765,
+      "diagonal_inertia_kg_m2": [
+        0.0002176214475184679,
+        0.0016160998493432999,
+        0.00167217873968184
+      ]
+    },
+    {
+      "name": "waist_yaw_link",
+      "mass_kg": 0.21400000154972076,
+      "diagonal_inertia_kg_m2": [
+        0.00010771441884571686,
+        0.00010220503463642672,
+        0.0001635305816307664
+      ]
+    },
+    {
+      "name": "waist_roll_link",
+      "mass_kg": 0.0860000029206276,
+      "diagonal_inertia_kg_m2": [
+        7.079000170051586e-06,
+        6.338999810395762e-06,
+        8.244999662565533e-06
+      ]
+    },
+    {
+      "name": "torso_link",
+      "mass_kg": 7.816999912261963,
+      "diagonal_inertia_kg_m2": [
+        0.12179522216320038,
+        0.10977251082658768,
+        0.02737332135438919
+      ]
+    },
+    {
+      "name": "left_shoulder_pitch_link",
+      "mass_kg": 0.7179999947547913,
+      "diagonal_inertia_kg_m2": [
+        0.0004328424111008644,
+        0.0004658636753447354,
+        0.00040639389771968126
+      ]
+    },
+    {
+      "name": "left_shoulder_roll_link",
+      "mass_kg": 0.6430000066757202,
+      "diagonal_inertia_kg_m2": [
+        0.0006180113996379077,
+        0.0006913112010806799,
+        0.00038897746708244085
+      ]
+    },
+    {
+      "name": "left_shoulder_yaw_link",
+      "mass_kg": 0.734000027179718,
+      "diagonal_inertia_kg_m2": [
+        0.0010321659501641989,
+        0.0010618733940646052,
+        0.00040066076326183975
+      ]
+    },
+    {
+      "name": "left_elbow_link",
+      "mass_kg": 0.6000000238418579,
+      "diagonal_inertia_kg_m2": [
+        0.0002593534591142088,
+        0.00044303497998043895,
+        0.0004216115630697459
+      ]
+    },
+    {
+      "name": "left_wrist_roll_link",
+      "mass_kg": 0.08544497936964035,
+      "diagonal_inertia_kg_m2": [
+        4.9664584366837516e-05,
+        3.5779848985839635e-05,
+        5.482107007992454e-05
+      ]
+    },
+    {
+      "name": "left_wrist_pitch_link",
+      "mass_kg": 0.48404955863952637,
+      "diagonal_inertia_kg_m2": [
+        0.00016464795044157654,
+        0.0004303529567550868,
+        0.0004298731219023466
+      ]
+    },
+    {
+      "name": "left_wrist_yaw_link",
+      "mass_kg": 0.2545764744281769,
+      "diagonal_inertia_kg_m2": [
+        0.00014756635937374085,
+        0.000646112603135407,
+        0.0005599933210760355
+      ]
+    },
+    {
+      "name": "right_shoulder_pitch_link",
+      "mass_kg": 0.7179999947547913,
+      "diagonal_inertia_kg_m2": [
+        0.0004328424111008644,
+        0.0004658636753447354,
+        0.00040639389771968126
+      ]
+    },
+    {
+      "name": "right_shoulder_roll_link",
+      "mass_kg": 0.6430000066757202,
+      "diagonal_inertia_kg_m2": [
+        0.0006180113996379077,
+        0.0006913112010806799,
+        0.00038897746708244085
+      ]
+    },
+    {
+      "name": "right_shoulder_yaw_link",
+      "mass_kg": 0.734000027179718,
+      "diagonal_inertia_kg_m2": [
+        0.0010321659501641989,
+        0.0010618733940646052,
+        0.00040066076326183975
+      ]
+    },
+    {
+      "name": "right_elbow_link",
+      "mass_kg": 0.6000000238418579,
+      "diagonal_inertia_kg_m2": [
+        0.0002593534591142088,
+        0.00044303497998043895,
+        0.0004216115630697459
+      ]
+    },
+    {
+      "name": "right_wrist_roll_link",
+      "mass_kg": 0.08544497936964035,
+      "diagonal_inertia_kg_m2": [
+        4.9664584366837516e-05,
+        3.5779848985839635e-05,
+        5.482107007992454e-05
+      ]
+    },
+    {
+      "name": "right_wrist_pitch_link",
+      "mass_kg": 0.48404955863952637,
+      "diagonal_inertia_kg_m2": [
+        0.00016464795044157654,
+        0.0004303529567550868,
+        0.0004298731219023466
+      ]
+    },
+    {
+      "name": "right_wrist_yaw_link",
+      "mass_kg": 0.2545764744281769,
+      "diagonal_inertia_kg_m2": [
+        0.00014756635937374085,
+        0.000646112603135407,
+        0.0005599933210760355
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "name": "left_hip_pitch_joint",
+      "limits_deg": [
+        -144.9984130859375,
+        165.00038146972656
+      ],
+      "usd_stiffness": 24.844928741455078,
+      "usd_damping": 0.009937971830368042,
+      "max_force": 88.0
+    },
+    {
+      "name": "left_hip_roll_joint",
+      "limits_deg": [
+        -30.00006675720215,
+        170.00228881835938
+      ],
+      "usd_stiffness": 62.14133071899414,
+      "usd_damping": 0.024856531992554665,
+      "max_force": 139.0
+    },
+    {
+      "name": "left_hip_yaw_joint",
+      "limits_deg": [
+        -157.99884033203125,
+        157.99884033203125
+      ],
+      "usd_stiffness": 150.4769287109375,
+      "usd_damping": 0.06019077077507973,
+      "max_force": 88.0
+    },
+    {
+      "name": "left_knee_joint",
+      "limits_deg": [
+        -5.000030517578125,
+        165.00038146972656
+      ],
+      "usd_stiffness": 230.08995056152344,
+      "usd_damping": 0.09203597903251648,
+      "max_force": 139.0
+    },
+    {
+      "name": "left_ankle_pitch_joint",
+      "limits_deg": [
+        -50.00030517578125,
+        30.00006675720215
+      ],
+      "usd_stiffness": 64.93678283691406,
+      "usd_damping": 0.025974713265895844,
+      "max_force": 50.0
+    },
+    {
+      "name": "left_ankle_roll_joint",
+      "limits_deg": [
+        -15.000033378601074,
+        15.000033378601074
+      ],
+      "usd_stiffness": 2.3019537925720215,
+      "usd_damping": 0.0009207814582623541,
+      "max_force": 50.0
+    },
+    {
+      "name": "right_hip_pitch_joint",
+      "limits_deg": [
+        -144.9984130859375,
+        165.00038146972656
+      ],
+      "usd_stiffness": 24.844932556152344,
+      "usd_damping": 0.009937972761690617,
+      "max_force": 88.0
+    },
+    {
+      "name": "right_hip_roll_joint",
+      "limits_deg": [
+        -170.00228881835938,
+        30.00006675720215
+      ],
+      "usd_stiffness": 62.1413459777832,
+      "usd_damping": 0.02485653944313526,
+      "max_force": 139.0
+    },
+    {
+      "name": "right_hip_yaw_joint",
+      "limits_deg": [
+        -157.99884033203125,
+        157.99884033203125
+      ],
+      "usd_stiffness": 150.47637939453125,
+      "usd_damping": 0.06019055098295212,
+      "max_force": 88.0
+    },
+    {
+      "name": "right_knee_joint",
+      "limits_deg": [
+        -5.000030517578125,
+        165.00038146972656
+      ],
+      "usd_stiffness": 230.08103942871094,
+      "usd_damping": 0.09203241765499115,
+      "max_force": 139.0
+    },
+    {
+      "name": "right_ankle_pitch_joint",
+      "limits_deg": [
+        -50.00030517578125,
+        30.00006675720215
+      ],
+      "usd_stiffness": 64.93678283691406,
+      "usd_damping": 0.025974711403250694,
+      "max_force": 50.0
+    },
+    {
+      "name": "right_ankle_roll_joint",
+      "limits_deg": [
+        -15.000033378601074,
+        15.000033378601074
+      ],
+      "usd_stiffness": 2.3019537925720215,
+      "usd_damping": 0.0009207814582623541,
+      "max_force": 50.0
+    },
+    {
+      "name": "waist_yaw_joint",
+      "limits_deg": [
+        -150.00035095214844,
+        150.00035095214844
+      ],
+      "usd_stiffness": 27.7011775970459,
+      "usd_damping": 0.011080470867455006,
+      "max_force": 88.0
+    },
+    {
+      "name": "waist_roll_joint",
+      "limits_deg": [
+        -29.79380226135254,
+        29.79380226135254
+      ],
+      "usd_stiffness": 53.91839599609375,
+      "usd_damping": 0.021567359566688538,
+      "max_force": 50.0
+    },
+    {
+      "name": "waist_pitch_joint",
+      "limits_deg": [
+        -29.79380226135254,
+        29.79380226135254
+      ],
+      "usd_stiffness": 52.75600051879883,
+      "usd_damping": 0.02110240049660206,
+      "max_force": 50.0
+    },
+    {
+      "name": "left_shoulder_pitch_joint",
+      "limits_deg": [
+        -176.99810791015625,
+        153.0026397705078
+      ],
+      "usd_stiffness": 131.4393768310547,
+      "usd_damping": 0.05257575213909149,
+      "max_force": 25.0
+    },
+    {
+      "name": "left_shoulder_roll_joint",
+      "limits_deg": [
+        -90.99715423583984,
+        129.00143432617188
+      ],
+      "usd_stiffness": 100.44940948486328,
+      "usd_damping": 0.04017976298928261,
+      "max_force": 25.0
+    },
+    {
+      "name": "left_shoulder_yaw_joint",
+      "limits_deg": [
+        -150.00035095214844,
+        150.00035095214844
+      ],
+      "usd_stiffness": 91.41529083251953,
+      "usd_damping": 0.0365661159157753,
+      "max_force": 25.0
+    },
+    {
+      "name": "left_elbow_joint",
+      "limits_deg": [
+        -60.0001335144043,
+        120.0002670288086
+      ],
+      "usd_stiffness": 43.89737319946289,
+      "usd_damping": 0.017558949068188667,
+      "max_force": 25.0
+    },
+    {
+      "name": "left_wrist_roll_joint",
+      "limits_deg": [
+        -112.99999237060547,
+        112.99999237060547
+      ],
+      "usd_stiffness": 27.226972579956055,
+      "usd_damping": 0.010890789330005646,
+      "max_force": 25.0
+    },
+    {
+      "name": "left_wrist_pitch_joint",
+      "limits_deg": [
+        -92.5,
+        92.5
+      ],
+      "usd_stiffness": 7.860546588897705,
+      "usd_damping": 0.00314421858638525,
+      "max_force": 5.0
+    },
+    {
+      "name": "left_wrist_yaw_joint",
+      "limits_deg": [
+        -92.5,
+        92.5
+      ],
+      "usd_stiffness": 3.5975594520568848,
+      "usd_damping": 0.0014390237629413605,
+      "max_force": 5.0
+    },
+    {
+      "name": "right_shoulder_pitch_joint",
+      "limits_deg": [
+        -176.99810791015625,
+        153.0026397705078
+      ],
+      "usd_stiffness": 131.44789123535156,
+      "usd_damping": 0.05257915332913399,
+      "max_force": 25.0
+    },
+    {
+      "name": "right_shoulder_roll_joint",
+      "limits_deg": [
+        -129.00143432617188,
+        90.99715423583984
+      ],
+      "usd_stiffness": 100.46080017089844,
+      "usd_damping": 0.040184322744607925,
+      "max_force": 25.0
+    },
+    {
+      "name": "right_shoulder_yaw_joint",
+      "limits_deg": [
+        -150.00035095214844,
+        150.00035095214844
+      ],
+      "usd_stiffness": 91.42789459228516,
+      "usd_damping": 0.03657115623354912,
+      "max_force": 25.0
+    },
+    {
+      "name": "right_elbow_joint",
+      "limits_deg": [
+        -60.0001335144043,
+        120.0002670288086
+      ],
+      "usd_stiffness": 43.899925231933594,
+      "usd_damping": 0.017559969797730446,
+      "max_force": 25.0
+    },
+    {
+      "name": "right_wrist_roll_joint",
+      "limits_deg": [
+        -112.99999237060547,
+        112.99999237060547
+      ],
+      "usd_stiffness": 27.22773551940918,
+      "usd_damping": 0.01089109480381012,
+      "max_force": 25.0
+    },
+    {
+      "name": "right_wrist_pitch_joint",
+      "limits_deg": [
+        -92.5,
+        92.5
+      ],
+      "usd_stiffness": 7.860599517822266,
+      "usd_damping": 0.0031442397739738226,
+      "max_force": 5.0
+    },
+    {
+      "name": "right_wrist_yaw_joint",
+      "limits_deg": [
+        -92.5,
+        92.5
+      ],
+      "usd_stiffness": 3.5975680351257324,
+      "usd_damping": 0.0014390271389856935,
+      "max_force": 5.0
+    }
+  ]
+}
