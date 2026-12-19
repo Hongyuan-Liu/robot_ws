@@ -7,8 +7,9 @@
 from isaaclab.utils import configclass
 from isaaclab_newton.physics import MJWarpSolverCfg, NewtonCfg, NewtonCollisionPipelineCfg, NewtonShapeCfg
 
-# MuJoCo-Warp 给每个环境预分配的约束行数和接触数上限，超出部分会被丢弃。
-# 实测（4096 个环境、随机动作、关闭终止条件直到全部倒地）每个环境最多 68 行约束、49 个接触。
+# MuJoCo-Warp 给每个环境预分配的约束行数和接触数上限（接触数按全部环境合计成一个池），超出部分会被丢弃。
+# 本任务实测（4096 个环境、随机动作、只保留超时终止、400 步）：每个环境最多 72 行约束、55 个接触，
+# 99.9% 的环境不超过 60 行、49 个接触；接触池中位数用量为每环境 32 个。
 NJMAX = 128
 NCONMAX = 64
 
