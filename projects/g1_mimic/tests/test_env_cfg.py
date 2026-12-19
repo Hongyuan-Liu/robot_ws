@@ -55,5 +55,8 @@ def test_play_mode_points_camera_at_motion(tmp_path):
     cfg.play_mode()
     assert cfg.scene.num_envs == 1
     assert cfg.events.push_robot is None
-    assert cfg.sim.visualizer_cfgs.lookat == (6.0, -5.0, 0.8)
-    assert cfg.sim.visualizer_cfgs.eye == (9.0, -8.0, 2.5)
+    # 相机写在官方的 default_visualizer_cfg 里：--viz 选中的任何查看器（含录像用的 newton_gl）都会用它。
+    assert cfg.sim.default_visualizer_cfg.lookat == (6.0, -5.0, 0.8)
+    assert cfg.sim.default_visualizer_cfg.eye == (9.0, -8.0, 2.5)
+    # visualizer_cfgs 仍是单个 Viser 配置，命令行 env.sim.visualizer_cfgs.port=8081 才能生效。
+    assert cfg.sim.visualizer_cfgs.visualizer_type == "viser"

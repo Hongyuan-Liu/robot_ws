@@ -26,6 +26,7 @@ from isaaclab.sensors import ContactSensorCfg
 from isaaclab.terrains import TerrainImporterCfg
 from isaaclab.utils import configclass
 from isaaclab.utils.noise import UniformNoiseCfg as Unoise
+from isaaclab.visualizers import VisualizerCfg
 
 from g1_mimic.assets.g1 import G1_ACTION_SCALE, G1_MIMIC_CFG
 
@@ -272,11 +273,12 @@ class G1MimicEnvCfg(ManagerBasedRLEnvCfg):
         """官方 play 入口调用：单个机器人、不限回合时长、不推扰，便于观看和录像。
 
         机器人按动作文件里的世界坐标出现（课程舞蹈在 (6, -4.5) 一带，不在原点），
-        Viser 没有跟随相机，所以把相机对准整段动作根部轨迹的水平中心，从斜上方 3 m 外看。
+        查看器没有跟随相机，所以把相机对准整段动作根部轨迹的水平中心，从斜上方 3 m 外看。
+        相机写在官方的 default_visualizer_cfg 里，--viz 选中的任何查看器（Viser 浏览器查看、
+        newton_gl 录视频）都会用它；visualizer_cfgs 不动，命令行改端口照常生效。
         """
         self.scene.num_envs = 1
         self.episode_length_s = 1e9
         self.events.push_robot = None
         cx, cy = np.load(self.commands.motion.motion_file)["body_pos_w"][:, 0, :2].mean(axis=0).tolist()
-        self.sim.visualizer_cfgs.lookat = (cx, cy, 0.8)
-        self.sim.visualizer_cfgs.eye = (cx + 3.0, cy - 3.0, 2.5)
+        self.sim.default_visualizer_cfg = VisualizerCfg(lookat=(cx, cy, 0.8), eye=(cx + 3.0, cy - 3.0, 2.5))
