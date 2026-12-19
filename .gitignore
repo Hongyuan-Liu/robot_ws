@@ -7,3 +7,7 @@ __pycache__/
 
 # 训练产物（检查点、导出、评估结果）不入库
 projects/g1_locomotion/logs/
+
+# 课程材料（深蓝学院，版权归课程方）不入库，只提交自己写的作业指南
+docs/lessons/*
+!docs/lessons/实践9_作业指南.md
