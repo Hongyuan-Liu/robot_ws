@@ -50,6 +50,12 @@ PHYSX_JOINT_NAMES = [
 ]
 
 
+# PhysX 的刚体顺序：pelvis，然后依次是 PHYSX_JOINT_NAMES 中各关节的子刚体。
+PHYSX_BODY_NAMES = ["pelvis"] + [
+    "torso_link" if name == "waist_pitch_joint" else name.replace("_joint", "_link") for name in PHYSX_JOINT_NAMES
+]
+
+
 def course_npz_to_csv(npz_path: Path, csv_path: Path) -> int:
     """把课程 npz 写成 unitree csv，返回帧数。"""
     data = np.load(npz_path, allow_pickle=False)
