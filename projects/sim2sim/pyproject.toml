@@ -1,0 +1,49 @@
+[build-system]
+requires = ["uv_build>=0.12.6,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "sim2sim"
+version = "0.1.0"
+description = "Run Isaac Lab LEAPP-exported locomotion policies in CPU MuJoCo 4.x, independent of the training environment."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # CPU 版 MuJoCo 4.x；训练环境被 Newton / MuJoCo-Warp 固定在 mujoco 3.12，所以单独建环境。
+    "mujoco==4.2.0",
+    # 官方 LEAPP 运行时 InferenceManager：运行导出的部署包（ONNX、回接、初始值），与 isaaclab leapp deploy 相同。
+    # 版本与训练环境一致；它依赖 torch，这里只装 CPU 版。
+    "leapp==0.7.2",
+    "torch",
+    "numpy>=2",
+    "pyyaml>=6",
+    # 把渲染出的帧编码成 MP4（自带 ffmpeg 可执行文件）。
+    "imageio[ffmpeg]>=2.34",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+# leapp 只发布在 NVIDIA 的 PyPI 源上。
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+leapp = { index = "nvidia" }
+torch = { index = "pytorch-cpu" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["sim2sim"]

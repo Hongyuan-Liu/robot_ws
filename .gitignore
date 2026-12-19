@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+
+# 训练产物（检查点、导出、评估结果）不入库
+projects/g1_locomotion/logs/

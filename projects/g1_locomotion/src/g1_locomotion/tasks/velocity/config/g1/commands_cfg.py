@@ -1,0 +1,32 @@
+"""命令：机器人要跟踪的目标速度（机体坐标系下的前后、侧向速度和转向角速度）。"""
+
+from isaaclab.envs import mdp
+from isaaclab.utils import configclass
+
+
+@configclass
+class VelocityCommandCfg(mdp.UniformVelocityCommandCfg):
+    """在官方均匀采样速度命令上增加 limit_ranges：速度课程扩大 ranges 时的上限。"""
+
+    limit_ranges: mdp.UniformVelocityCommandCfg.Ranges = mdp.UniformVelocityCommandCfg.Ranges(
+        lin_vel_x=(-0.5, 1.0),  # m/s
+        lin_vel_y=(-0.3, 0.3),  # m/s
+        ang_vel_z=(-0.2, 0.2),  # rad/s；课程不扩大转向，只有演示模式会用到这个上限
+    )
+
+
+@configclass
+class CommandsCfg:
+    base_velocity = VelocityCommandCfg(
+        asset_name="robot",
+        resampling_time_range=(10.0, 10.0),  # 每 10 s 换一次目标，回合重置时也会换
+        rel_standing_envs=0.02,  # 2% 的概率目标为 0，练习原地站立
+        heading_command=False,  # 直接采样转向角速度，不用目标朝向
+        rel_heading_envs=1.0,  # heading_command=False 时不生效
+        debug_vis=True,
+        ranges=mdp.UniformVelocityCommandCfg.Ranges(  # 训练初始范围，由速度课程逐步扩大
+            lin_vel_x=(-0.1, 0.1),
+            lin_vel_y=(-0.1, 0.1),
+            ang_vel_z=(-0.1, 0.1),
+        ),
+    )

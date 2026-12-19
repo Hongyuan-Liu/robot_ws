@@ -1,0 +1,579 @@
+<mujoco model="robot">
+  <compiler angle="radian" meshdir="meshes/"/>
+
+  <option integrator="implicitfast">
+    <flag multiccd="disable"/>
+  </option>
+
+  <asset>
+    <texture type="skybox" colorspace="auto" name="skybox" builtin="flat" rgb1="0 0 0" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" colorspace="auto" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2"/>
+    <mesh name="/g1_29dof_rev_1_0/pelvis/visuals/pelvis/mesh_0" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_000.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/pelvis/visuals/pelvis_contour_link/mesh_1" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_001.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/pelvis/collisions/pelvis_contour_link/mesh_53" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_002.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_hip_pitch_link/visuals/left_hip_pitch_link/mesh_2" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_003.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_hip_pitch_link/collisions/left_hip_pitch_link/mesh_54" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_004.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_hip_roll_link/visuals/left_hip_roll_link/mesh_3" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_005.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_hip_yaw_link/visuals/left_hip_yaw_link/mesh_4" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_006.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_hip_yaw_link/collisions/left_hip_yaw_link/mesh_55" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_007.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_knee_link/visuals/left_knee_link/mesh_5" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_008.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_ankle_pitch_link/visuals/left_ankle_pitch_link/mesh_6" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_009.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_ankle_roll_link/visuals/left_ankle_roll_link/mesh_7" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_010.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_hip_pitch_link/visuals/right_hip_pitch_link/mesh_8" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_011.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_hip_pitch_link/collisions/right_hip_pitch_link/mesh_56" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_012.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_hip_roll_link/visuals/right_hip_roll_link/mesh_9" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_013.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_hip_yaw_link/visuals/right_hip_yaw_link/mesh_10" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_014.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_hip_yaw_link/collisions/right_hip_yaw_link/mesh_57" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_015.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_knee_link/visuals/right_knee_link/mesh_11" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_016.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_ankle_pitch_link/visuals/right_ankle_pitch_link/mesh_12" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_017.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_ankle_roll_link/visuals/right_ankle_roll_link/mesh_13" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_018.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/waist_yaw_link/visuals/waist_yaw_link_rev_1_0/mesh_14" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_019.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/waist_roll_link/visuals/waist_roll_link_rev_1_0/mesh_15" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_020.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/torso_link/visuals/torso_link_rev_1_0/mesh_16" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_021.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/torso_link/visuals/head_link/mesh_17" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_022.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/torso_link/visuals/logo_link/mesh_18" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_023.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/torso_link/collisions/torso_link_rev_1_0/mesh_58" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_024.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/torso_link/collisions/head_link/mesh_59" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_025.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_shoulder_pitch_link/visuals/left_shoulder_pitch_link/mesh_19" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_026.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_shoulder_roll_link/visuals/left_shoulder_roll_link/mesh_20" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_027.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_shoulder_yaw_link/visuals/left_shoulder_yaw_link/mesh_21" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_028.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_shoulder_yaw_link/collisions/left_shoulder_yaw_link/mesh_60" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_029.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_elbow_link/visuals/left_elbow_link/mesh_22" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_030.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_wrist_roll_link/visuals/left_wrist_roll_link/mesh_23" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_031.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_wrist_roll_link/collisions/left_wrist_roll_link/mesh_61" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_032.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_wrist_pitch_link/visuals/left_wrist_pitch_link/mesh_24" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_033.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_wrist_yaw_link/visuals/left_wrist_yaw_link/mesh_25" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_034.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_wrist_yaw_link/visuals/left_rubber_hand/mesh_26" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_035.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_wrist_yaw_link/collisions/left_wrist_yaw_link/mesh_62" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_036.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/left_wrist_yaw_link/collisions/left_rubber_hand/mesh_63" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_037.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_shoulder_pitch_link/visuals/right_shoulder_pitch_link/mesh_27" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_038.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_shoulder_roll_link/visuals/right_shoulder_roll_link/mesh_28" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_039.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_shoulder_yaw_link/visuals/right_shoulder_yaw_link/mesh_29" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_040.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_shoulder_yaw_link/collisions/right_shoulder_yaw_link/mesh_64" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_041.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_elbow_link/visuals/right_elbow_link/mesh_30" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_042.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_wrist_roll_link/visuals/right_wrist_roll_link/mesh_31" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_043.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_wrist_roll_link/collisions/right_wrist_roll_link/mesh_65" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_044.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_wrist_pitch_link/visuals/right_wrist_pitch_link/mesh_32" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_045.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_wrist_yaw_link/visuals/right_wrist_yaw_link/mesh_33" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_046.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_wrist_yaw_link/visuals/right_rubber_hand/mesh_34" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_047.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_wrist_yaw_link/collisions/right_wrist_yaw_link/mesh_66" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_048.stl"/>
+    <mesh name="/g1_29dof_rev_1_0/right_wrist_yaw_link/collisions/right_rubber_hand/mesh_67" content_type="model/stl" file="g1_29dof_rev_1_0_from_usd_049.stl"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+    <light pos="1 0 3.5" type="directional"/>
+    <body name="pelvis">
+      <inertial pos="0 0 -0.0760301" quat="1 0 -0.000398273 0" mass="3.814" diaginertia="0.0105549 0.00931478 0.0079185"/>
+      <joint name="joint_1" type="free"/>
+      <geom name="/g1_29dof_rev_1_0/pelvis/visuals/pelvis/mesh_0" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/pelvis/visuals/pelvis/mesh_0"/>
+      <geom name="/g1_29dof_rev_1_0/pelvis/visuals/pelvis_contour_link/mesh_1" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/pelvis/visuals/pelvis_contour_link/mesh_1"/>
+      <geom name="/g1_29dof_rev_1_0/pelvis/collisions/pelvis_contour_link/mesh_53" type="mesh" contype="134217729" conaffinity="1677721598" gap="0.1" mesh="/g1_29dof_rev_1_0/pelvis/collisions/pelvis_contour_link/mesh_53"/>
+      <body name="left_hip_pitch_link" pos="0 0.064452 -0.1027">
+        <inertial pos="0.002741 0.047791 -0.02606" quat="0.954862 0.293964 0.0302556 0.030122" mass="1.35" diaginertia="0.00181516 0.00153422 0.00116212"/>
+        <joint name="left_hip_pitch_joint" range="-2.5307 2.8798" actuatorfrcrange="-88 88" axis="0 1 0" limited="true" actuatorfrclimited="true"/>
+        <geom name="/g1_29dof_rev_1_0/left_hip_pitch_link/visuals/left_hip_pitch_link/mesh_2" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/left_hip_pitch_link/visuals/left_hip_pitch_link/mesh_2"/>
+        <geom name="/g1_29dof_rev_1_0/left_hip_pitch_link/collisions/left_hip_pitch_link/mesh_54" pos="0 0.005 0" type="mesh" contype="67108865" conaffinity="1946157054" gap="0.1" mesh="/g1_29dof_rev_1_0/left_hip_pitch_link/collisions/left_hip_pitch_link/mesh_54"/>
+        <body name="left_hip_roll_link" pos="0 0.052 -0.030465" quat="0.996179 0 -0.0873386 0">
+          <inertial pos="0.029812 -0.001045 -0.087934" quat="0.977808 -1.97211e-05 0.205576 -0.0403793" mass="1.52" diaginertia="0.00254986 0.00241169 0.00148755"/>
+          <joint name="left_hip_roll_joint" range="-0.5236 2.9671" actuatorfrcrange="-139 139" axis="1 0 0" limited="true" actuatorfrclimited="true"/>
+          <geom name="/g1_29dof_rev_1_0/left_hip_roll_link/visuals/left_hip_roll_link/mesh_3" pos="1.86265e-09 0 0" quat="1 0 -7.39375e-09 0" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/left_hip_roll_link/visuals/left_hip_roll_link/mesh_3"/>
+          <body name="left_hip_yaw_link" pos="0.025001 0 -0.12412">
+            <inertial pos="-0.057709 -0.010981 -0.15078" quat="0.600598 0.15832 0.223482 0.751181" mass="1.702" diaginertia="0.00776166 0.00717575 0.00160139"/>
+            <joint name="left_hip_yaw_joint" range="-2.7576 2.7576" actuatorfrcrange="-88 88" limited="true" actuatorfrclimited="true"/>
+            <geom name="/g1_29dof_rev_1_0/left_hip_yaw_link/visuals/left_hip_yaw_link/mesh_4" pos="-4.65661e-09 0 2.98023e-08" quat="1 0 -7.39375e-09 0" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/left_hip_yaw_link/visuals/left_hip_yaw_link/mesh_4"/>
+            <geom name="/g1_29dof_rev_1_0/left_hip_yaw_link/collisions/left_hip_yaw_link/mesh_55" type="mesh" contype="4194305" conaffinity="2140143614" gap="0.1" mesh="/g1_29dof_rev_1_0/left_hip_yaw_link/collisions/left_hip_yaw_link/mesh_55"/>
+            <body name="left_knee_link" pos="-0.078273 0.0021489 -0.17734" quat="0.996179 0 0.0873386 0">
+              <inertial pos="0.005457 0.003964 -0.12074" quat="0.923417 -0.0327698 0.0158246 0.382068" mass="1.932" diaginertia="0.0113804 0.0112778 0.00146459"/>
+              <joint name="left_knee_joint" range="-0.087267 2.8798" actuatorfrcrange="-139 139" axis="0 1 0" limited="true" actuatorfrclimited="true"/>
+              <geom name="/g1_29dof_rev_1_0/left_knee_link/visuals/left_knee_link/mesh_5" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/left_knee_link/visuals/left_knee_link/mesh_5"/>
+              <geom name="/g1_29dof_rev_1_0/left_knee_link/collisions/mesh_0/cylinder_47" size="0.023 0.075" pos="0 0 -0.2" type="cylinder" contype="1048577" conaffinity="2142240766" gap="0.1"/>
+              <geom name="/g1_29dof_rev_1_0/left_knee_link/collisions/mesh_1/cylinder_48" size="0.01 0.1" pos="0.055 0 -0.13" quat="0.99875 0 0.049979 0" type="cylinder" contype="2097153" conaffinity="2141192190" gap="0.1"/>
+              <body name="left_ankle_pitch_link" pos="0 -9.4445e-05 -0.30001">
+                <inertial pos="-0.007269 0 0.011137" quat="0.603053 0.369225 0.369225 0.603053" mass="0.074" diaginertia="1.89e-05 1.40805e-05 6.9195e-06"/>
+                <joint name="left_ankle_pitch_joint" range="-0.87267 0.5236" actuatorfrcrange="-50 50" axis="0 1 0" limited="true" actuatorfrclimited="true"/>
+                <geom name="/g1_29dof_rev_1_0/left_ankle_pitch_link/visuals/left_ankle_pitch_link/mesh_6" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/left_ankle_pitch_link/visuals/left_ankle_pitch_link/mesh_6"/>
+                <body name="left_ankle_roll_link" pos="0 0 -0.017558">
+                  <inertial pos="0.026505 0 -0.016425" quat="-0.000481091 0.728482 -0.000618966 0.685065" mass="0.608" diaginertia="0.00167218 0.0016161 0.000217621"/>
+                  <joint name="left_ankle_roll_joint" range="-0.2618 0.2618" actuatorfrcrange="-50 50" axis="1 0 0" limited="true" actuatorfrclimited="true"/>
+                  <geom name="/g1_29dof_rev_1_0/left_ankle_roll_link/visuals/left_ankle_roll_link/mesh_7" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/left_ankle_roll_link/visuals/left_ankle_roll_link/mesh_7"/>
+                  <geom name="/g1_29dof_rev_1_0/left_ankle_roll_link/collisions/mesh_1/sphere_35" size="0.005" pos="-0.05 0.025 -0.03" contype="0" conaffinity="2147483647" gap="0.1"/>
+                  <geom name="/g1_29dof_rev_1_0/left_ankle_roll_link/collisions/mesh_2/sphere_36" size="0.005" pos="-0.05 -0.025 -0.03" contype="3" conaffinity="2147483644" gap="0.1"/>
+                  <geom name="/g1_29dof_rev_1_0/left_ankle_roll_link/collisions/mesh_3/sphere_37" size="0.005" pos="0.12 0.03 -0.03" contype="5" conaffinity="2147483642" gap="0.1"/>
+                  <geom name="/g1_29dof_rev_1_0/left_ankle_roll_link/collisions/mesh_4/sphere_38" size="0.005" pos="0.12 -0.03 -0.03" contype="9" conaffinity="2147483638" gap="0.1"/>
+                  <geom name="/g1_29dof_rev_1_0/left_ankle_roll_link/collisions/mesh_5/sphere_39" size="0.005" pos="0.14 0 -0.028" contype="17" conaffinity="2147483630" gap="0.1"/>
+                  <geom name="/g1_29dof_rev_1_0/left_ankle_roll_link/collisions/mesh_0/box_45" size="0.075 0.03 0.0075" pos="0.035 0 -0.016" type="box" contype="1025" conaffinity="2147482622" gap="0.1"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="right_hip_pitch_link" pos="0 -0.064452 -0.1027">
+        <inertial pos="0.002741 -0.047791 -0.02606" quat="0.954862 -0.293964 0.0302556 -0.030122" mass="1.35" diaginertia="0.00181516 0.00153422 0.00116212"/>
+        <joint name="right_hip_pitch_joint" range="-2.5307 2.8798" actuatorfrcrange="-88 88" axis="0 1 0" limited="true" actuatorfrclimited="true"/>
+        <geom name="/g1_29dof_rev_1_0/right_hip_pitch_link/visuals/right_hip_pitch_link/mesh_8" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/right_hip_pitch_link/visuals/right_hip_pitch_link/mesh_8"/>
+        <geom name="/g1_29dof_rev_1_0/right_hip_pitch_link/collisions/right_hip_pitch_link/mesh_56" pos="0 -0.005 0" type="mesh" contype="268435457" conaffinity="1744830462" gap="0.1" mesh="/g1_29dof_rev_1_0/right_hip_pitch_link/collisions/right_hip_pitch_link/mesh_56"/>
+        <body name="right_hip_roll_link" pos="0 -0.052 -0.030465" quat="0.996179 0 -0.0873386 0">
+          <inertial pos="0.029812 0.001045 -0.087934" quat="0.977808 1.97211e-05 0.205576 0.0403793" mass="1.52" diaginertia="0.00254986 0.00241169 0.00148755"/>
+          <joint name="right_hip_roll_joint" range="-2.9671 0.5236" actuatorfrcrange="-139 139" axis="1 0 0" limited="true" actuatorfrclimited="true"/>
+          <geom name="/g1_29dof_rev_1_0/right_hip_roll_link/visuals/right_hip_roll_link/mesh_9" pos="1.86265e-09 0 0" quat="1 0 -7.39375e-09 0" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/right_hip_roll_link/visuals/right_hip_roll_link/mesh_9"/>
+          <body name="right_hip_yaw_link" pos="0.025001 0 -0.12412">
+            <inertial pos="-0.057709 0.010981 -0.15078" quat="0.751181 0.223482 0.15832 0.600598" mass="1.702" diaginertia="0.00776166 0.00717575 0.00160139"/>
+            <joint name="right_hip_yaw_joint" range="-2.7576 2.7576" actuatorfrcrange="-88 88" limited="true" actuatorfrclimited="true"/>
+            <geom name="/g1_29dof_rev_1_0/right_hip_yaw_link/visuals/right_hip_yaw_link/mesh_10" pos="-4.65661e-09 0 2.98023e-08" quat="1 0 -7.39375e-09 0" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/right_hip_yaw_link/visuals/right_hip_yaw_link/mesh_10"/>
+            <geom name="/g1_29dof_rev_1_0/right_hip_yaw_link/collisions/right_hip_yaw_link/mesh_57" type="mesh" contype="33554433" conaffinity="2088763390" gap="0.1" mesh="/g1_29dof_rev_1_0/right_hip_yaw_link/collisions/right_hip_yaw_link/mesh_57"/>
+            <body name="right_knee_link" pos="-0.078273 -0.0021489 -0.17734" quat="0.996179 0 0.0873386 0">
+              <inertial pos="0.005457 -0.003964 -0.12074" quat="0.923437 0.0345275 0.0116335 -0.382016" mass="1.932" diaginertia="0.011374 0.0112843 0.00146452"/>
+              <joint name="right_knee_joint" range="-0.087267 2.8798" actuatorfrcrange="-139 139" axis="0 1 0" limited="true" actuatorfrclimited="true"/>
+              <geom name="/g1_29dof_rev_1_0/right_knee_link/visuals/right_knee_link/mesh_11" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/right_knee_link/visuals/right_knee_link/mesh_11"/>
+              <geom name="/g1_29dof_rev_1_0/right_knee_link/collisions/mesh_0/cylinder_49" size="0.023 0.075" pos="0 0 -0.2" type="cylinder" contype="8388609" conaffinity="2105540606" gap="0.1"/>
+              <geom name="/g1_29dof_rev_1_0/right_knee_link/collisions/mesh_1/cylinder_50" size="0.01 0.1" pos="0.055 0 -0.13" quat="0.99875 0 0.049979 0" type="cylinder" contype="16777217" conaffinity="2097151998" gap="0.1"/>
+              <body name="right_ankle_pitch_link" pos="0 9.4445e-05 -0.30001">
+                <inertial pos="-0.007269 0 0.011137" quat="0.603053 0.369225 0.369225 0.603053" mass="0.074" diaginertia="1.89e-05 1.40805e-05 6.9195e-06"/>
+                <joint name="right_ankle_pitch_joint" range="-0.87267 0.5236" actuatorfrcrange="-50 50" axis="0 1 0" limited="true" actuatorfrclimited="true"/>
+                <geom name="/g1_29dof_rev_1_0/right_ankle_pitch_link/visuals/right_ankle_pitch_link/mesh_12" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/right_ankle_pitch_link/visuals/right_ankle_pitch_link/mesh_12"/>
+                <body name="right_ankle_roll_link" pos="0 0 -0.017558">
+                  <inertial pos="0.026505 0 -0.016425" quat="0.000481091 0.728482 0.000618966 0.685065" mass="0.608" diaginertia="0.00167218 0.0016161 0.000217621"/>
+                  <joint name="right_ankle_roll_joint" range="-0.2618 0.2618" actuatorfrcrange="-50 50" axis="1 0 0" limited="true" actuatorfrclimited="true"/>
+                  <geom name="/g1_29dof_rev_1_0/right_ankle_roll_link/visuals/right_ankle_roll_link/mesh_13" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/right_ankle_roll_link/visuals/right_ankle_roll_link/mesh_13"/>
+                  <geom name="/g1_29dof_rev_1_0/right_ankle_roll_link/collisions/mesh_1/sphere_40" size="0.005" pos="-0.05 0.025 -0.03" contype="33" conaffinity="2147483614" gap="0.1"/>
+                  <geom name="/g1_29dof_rev_1_0/right_ankle_roll_link/collisions/mesh_2/sphere_41" size="0.005" pos="-0.05 -0.025 -0.03" contype="65" conaffinity="2147483582" gap="0.1"/>
+                  <geom name="/g1_29dof_rev_1_0/right_ankle_roll_link/collisions/mesh_3/sphere_42" size="0.005" pos="0.12 0.03 -0.03" contype="129" conaffinity="2147483518" gap="0.1"/>
+                  <geom name="/g1_29dof_rev_1_0/right_ankle_roll_link/collisions/mesh_4/sphere_43" size="0.005" pos="0.12 -0.03 -0.03" contype="257" conaffinity="2147483390" gap="0.1"/>
+                  <geom name="/g1_29dof_rev_1_0/right_ankle_roll_link/collisions/mesh_5/sphere_44" size="0.005" pos="0.14 0 -0.028" contype="513" conaffinity="2147483134" gap="0.1"/>
+                  <geom name="/g1_29dof_rev_1_0/right_ankle_roll_link/collisions/mesh_0/box_46" size="0.075 0.03 0.0075" pos="0.035 0 -0.016" type="box" contype="2049" conaffinity="2147481598" gap="0.1"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="waist_yaw_link">
+        <inertial pos="0.003494 0.000233 0.018034" quat="0.289698 0.591001 -0.337796 0.67282" mass="0.214" diaginertia="0.000163531 0.000107714 0.000102205"/>
+        <joint name="waist_yaw_joint" range="-2.618 2.618" actuatorfrcrange="-88 88" limited="true" actuatorfrclimited="true"/>
+        <geom name="/g1_29dof_rev_1_0/waist_yaw_link/visuals/waist_yaw_link_rev_1_0/mesh_14" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/waist_yaw_link/visuals/waist_yaw_link_rev_1_0/mesh_14"/>
+        <body name="waist_roll_link" pos="-0.0039635 0 0.044">
+          <inertial pos="0 2.3e-05 0" mass="0.086" diaginertia="7.079e-06 6.339e-06 8.245e-06"/>
+          <joint name="waist_roll_joint" range="-0.52 0.52" actuatorfrcrange="-50 50" axis="1 0 0" limited="true" actuatorfrclimited="true"/>
+          <geom name="/g1_29dof_rev_1_0/waist_roll_link/visuals/waist_roll_link_rev_1_0/mesh_15" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/waist_roll_link/visuals/waist_roll_link_rev_1_0/mesh_15"/>
+          <body name="torso_link">
+            <inertial pos="0.00203133 0.000339727 0.184597" quat="0.999802 -5.98961e-05 0.0198391 0.0013197" mass="7.817" diaginertia="0.121795 0.109773 0.0273733"/>
+            <joint name="waist_pitch_joint" range="-0.52 0.52" actuatorfrcrange="-50 50" axis="0 1 0" limited="true" actuatorfrclimited="true"/>
+            <geom name="/g1_29dof_rev_1_0/torso_link/visuals/torso_link_rev_1_0/mesh_16" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/torso_link/visuals/torso_link_rev_1_0/mesh_16"/>
+            <geom name="/g1_29dof_rev_1_0/torso_link/visuals/head_link/mesh_17" pos="0.0039635 0 -0.044" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/torso_link/visuals/head_link/mesh_17"/>
+            <geom name="/g1_29dof_rev_1_0/torso_link/visuals/logo_link/mesh_18" pos="0.0039635 0 -0.044" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/torso_link/visuals/logo_link/mesh_18"/>
+            <geom name="/g1_29dof_rev_1_0/torso_link/collisions/torso_link_rev_1_0/mesh_58" type="mesh" contype="1073741825" conaffinity="536870910" gap="0.1" mesh="/g1_29dof_rev_1_0/torso_link/collisions/torso_link_rev_1_0/mesh_58"/>
+            <geom name="/g1_29dof_rev_1_0/torso_link/collisions/head_link/mesh_59" pos="0.0039635 0 -0.044" type="mesh" conaffinity="1610612734" gap="0.1" mesh="/g1_29dof_rev_1_0/torso_link/collisions/head_link/mesh_59"/>
+            <body name="left_shoulder_pitch_link" pos="0.0039563 0.10022 0.24778" quat="0.990264 0.139201 1.38722e-05 -9.86868e-05">
+              <inertial pos="0 0.035892 -0.011628" quat="0.654152 0.013046 -0.326267 0.68225" mass="0.718" diaginertia="0.000465864 0.000432843 0.000406394"/>
+              <joint name="left_shoulder_pitch_joint" range="-3.0892 2.6704" actuatorfrcrange="-25 25" axis="0 1 0" limited="true" actuatorfrclimited="true"/>
+              <geom name="/g1_29dof_rev_1_0/left_shoulder_pitch_link/visuals/left_shoulder_pitch_link/mesh_19" pos="1.09139e-11 -1.49012e-08 -2.98023e-08" quat="1 4.10814e-09 1.76356e-12 1.11646e-11" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/left_shoulder_pitch_link/visuals/left_shoulder_pitch_link/mesh_19"/>
+              <geom name="/g1_29dof_rev_1_0/left_shoulder_pitch_link/collisions/mesh_0/cylinder_51" size="0.03 0.025" pos="0 0.04 -0.01" quat="0.707107 0 0.707107 0" type="cylinder" contype="536870913" conaffinity="536870910" gap="0.1"/>
+              <body name="left_shoulder_roll_link" pos="0 0.038 -0.013831" quat="0.990268 -0.139172 0 0">
+                <inertial pos="-0.000227 0.00727 -0.063243" quat="0.701256 -0.0196223 -0.00710317 0.712604" mass="0.643" diaginertia="0.000691311 0.000618011 0.000388977"/>
+                <joint name="left_shoulder_roll_joint" range="-1.5882 2.2515" actuatorfrcrange="-25 25" axis="1 0 0" limited="true" actuatorfrclimited="true"/>
+                <geom name="/g1_29dof_rev_1_0/left_shoulder_roll_link/visuals/left_shoulder_roll_link/mesh_20" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/left_shoulder_roll_link/visuals/left_shoulder_roll_link/mesh_20"/>
+                <body name="left_shoulder_yaw_link" pos="0 0.00624 -0.1032">
+                  <inertial pos="0.010773 -0.002949 -0.072009" quat="0.716879 -0.0964829 -0.0679942 0.687134" mass="0.734" diaginertia="0.00106187 0.00103217 0.000400661"/>
+                  <joint name="left_shoulder_yaw_joint" range="-2.618 2.618" actuatorfrcrange="-25 25" limited="true" actuatorfrclimited="true"/>
+                  <geom name="/g1_29dof_rev_1_0/left_shoulder_yaw_link/visuals/left_shoulder_yaw_link/mesh_21" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/left_shoulder_yaw_link/visuals/left_shoulder_yaw_link/mesh_21"/>
+                  <geom name="/g1_29dof_rev_1_0/left_shoulder_yaw_link/collisions/left_shoulder_yaw_link/mesh_60" type="mesh" contype="4097" conaffinity="2147479550" gap="0.1" mesh="/g1_29dof_rev_1_0/left_shoulder_yaw_link/collisions/left_shoulder_yaw_link/mesh_60"/>
+                  <body name="left_elbow_link" pos="0.015783 0 -0.080518">
+                    <inertial pos="0.064956 0.004454 -0.010062" quat="0.541765 0.636132 0.388821 0.38813" mass="0.6" diaginertia="0.000443035 0.000421612 0.000259353"/>
+                    <joint name="left_elbow_joint" range="-1.0472 2.0944" actuatorfrcrange="-25 25" axis="0 1 0" limited="true" actuatorfrclimited="true"/>
+                    <geom name="/g1_29dof_rev_1_0/left_elbow_link/visuals/left_elbow_link/mesh_22" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/left_elbow_link/visuals/left_elbow_link/mesh_22"/>
+                    <body name="left_wrist_roll_link" pos="0.1 0.00188791 -0.01">
+                      <inertial pos="0.0171394 0.000537591 4.8864e-07" quat="0.575338 0.411667 -0.574906 0.411094" mass="0.085445" diaginertia="5.48211e-05 4.96646e-05 3.57798e-05"/>
+                      <joint name="left_wrist_roll_joint" range="-1.97222 1.97222" actuatorfrcrange="-25 25" axis="1 0 0" limited="true" actuatorfrclimited="true"/>
+                      <geom name="/g1_29dof_rev_1_0/left_wrist_roll_link/visuals/left_wrist_roll_link/mesh_23" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/left_wrist_roll_link/visuals/left_wrist_roll_link/mesh_23"/>
+                      <geom name="/g1_29dof_rev_1_0/left_wrist_roll_link/collisions/left_wrist_roll_link/mesh_61" type="mesh" contype="8193" conaffinity="2147475454" gap="0.1" mesh="/g1_29dof_rev_1_0/left_wrist_roll_link/collisions/left_wrist_roll_link/mesh_61"/>
+                      <body name="left_wrist_pitch_link" pos="0.038 0 0">
+                        <inertial pos="0.0229999 -0.00111685 -0.00111658" quat="0.250021 0.661352 0.29306 0.643598" mass="0.48405" diaginertia="0.000430353 0.000429873 0.000164648"/>
+                        <joint name="left_wrist_pitch_joint" range="-1.61443 1.61443" actuatorfrcrange="-5 5" axis="0 1 0" limited="true" actuatorfrclimited="true"/>
+                        <geom name="/g1_29dof_rev_1_0/left_wrist_pitch_link/visuals/left_wrist_pitch_link/mesh_24" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/left_wrist_pitch_link/visuals/left_wrist_pitch_link/mesh_24"/>
+                        <body name="left_wrist_yaw_link" pos="0.046 0 0">
+                          <inertial pos="0.0708244 0.000191745 0.00161742" quat="0.510571 0.526295 0.468078 0.493188" mass="0.254576" diaginertia="0.000646113 0.000559994 0.000147566"/>
+                          <joint name="left_wrist_yaw_joint" range="-1.61443 1.61443" actuatorfrcrange="-5 5" limited="true" actuatorfrclimited="true"/>
+                          <geom name="/g1_29dof_rev_1_0/left_wrist_yaw_link/visuals/left_wrist_yaw_link/mesh_25" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/left_wrist_yaw_link/visuals/left_wrist_yaw_link/mesh_25"/>
+                          <geom name="/g1_29dof_rev_1_0/left_wrist_yaw_link/visuals/left_rubber_hand/mesh_26" pos="0.0415 0.00300001 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/left_wrist_yaw_link/visuals/left_rubber_hand/mesh_26"/>
+                          <geom name="/g1_29dof_rev_1_0/left_wrist_yaw_link/collisions/left_wrist_yaw_link/mesh_62" type="mesh" contype="16385" conaffinity="2147467262" gap="0.1" mesh="/g1_29dof_rev_1_0/left_wrist_yaw_link/collisions/left_wrist_yaw_link/mesh_62"/>
+                          <geom name="/g1_29dof_rev_1_0/left_wrist_yaw_link/collisions/left_rubber_hand/mesh_63" pos="0.0415 0.003 0" quat="1 0 0 0" type="mesh" contype="32769" conaffinity="2147450878" gap="0.1" mesh="/g1_29dof_rev_1_0/left_wrist_yaw_link/collisions/left_rubber_hand/mesh_63"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="right_shoulder_pitch_link" pos="0.0039563 -0.10021 0.24778" quat="0.990264 -0.139201 1.38722e-05 9.86868e-05">
+              <inertial pos="0 -0.035892 -0.011628" quat="0.68225 -0.326267 0.013046 0.654152" mass="0.718" diaginertia="0.000465864 0.000432843 0.000406394"/>
+              <joint name="right_shoulder_pitch_joint" range="-3.0892 2.6704" actuatorfrcrange="-25 25" axis="0 1 0" limited="true" actuatorfrclimited="true"/>
+              <geom name="/g1_29dof_rev_1_0/right_shoulder_pitch_link/visuals/right_shoulder_pitch_link/mesh_27" pos="7.27595e-12 1.49012e-08 -2.98023e-08" quat="1 -4.10814e-09 1.76356e-12 -1.11646e-11" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/right_shoulder_pitch_link/visuals/right_shoulder_pitch_link/mesh_27"/>
+              <geom name="/g1_29dof_rev_1_0/right_shoulder_pitch_link/collisions/mesh_0/cylinder_52" size="0.03 0.025" pos="0 -0.04 -0.01" quat="0.707107 0 0.707107 0" type="cylinder" conaffinity="1073741822" gap="0.1"/>
+              <body name="right_shoulder_roll_link" pos="0 -0.038 -0.013831" quat="0.990268 0.139172 0 0">
+                <inertial pos="-0.000227 -0.00727 -0.063243" quat="0.712604 -0.00710317 -0.0196223 0.701256" mass="0.643" diaginertia="0.000691311 0.000618011 0.000388977"/>
+                <joint name="right_shoulder_roll_joint" range="-2.2515 1.5882" actuatorfrcrange="-25 25" axis="1 0 0" limited="true" actuatorfrclimited="true"/>
+                <geom name="/g1_29dof_rev_1_0/right_shoulder_roll_link/visuals/right_shoulder_roll_link/mesh_28" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/right_shoulder_roll_link/visuals/right_shoulder_roll_link/mesh_28"/>
+                <body name="right_shoulder_yaw_link" pos="0 -0.00624 -0.1032">
+                  <inertial pos="0.010773 0.002949 -0.072009" quat="0.687134 -0.0679942 -0.0964829 0.716879" mass="0.734" diaginertia="0.00106187 0.00103217 0.000400661"/>
+                  <joint name="right_shoulder_yaw_joint" range="-2.618 2.618" actuatorfrcrange="-25 25" limited="true" actuatorfrclimited="true"/>
+                  <geom name="/g1_29dof_rev_1_0/right_shoulder_yaw_link/visuals/right_shoulder_yaw_link/mesh_29" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/right_shoulder_yaw_link/visuals/right_shoulder_yaw_link/mesh_29"/>
+                  <geom name="/g1_29dof_rev_1_0/right_shoulder_yaw_link/collisions/right_shoulder_yaw_link/mesh_64" type="mesh" contype="65537" conaffinity="2147418110" gap="0.1" mesh="/g1_29dof_rev_1_0/right_shoulder_yaw_link/collisions/right_shoulder_yaw_link/mesh_64"/>
+                  <body name="right_elbow_link" pos="0.015783 0 -0.080518">
+                    <inertial pos="0.064956 -0.004454 -0.010062" quat="0.38813 0.388821 0.636132 0.541765" mass="0.6" diaginertia="0.000443035 0.000421612 0.000259353"/>
+                    <joint name="right_elbow_joint" range="-1.0472 2.0944" actuatorfrcrange="-25 25" axis="0 1 0" limited="true" actuatorfrclimited="true"/>
+                    <geom name="/g1_29dof_rev_1_0/right_elbow_link/visuals/right_elbow_link/mesh_30" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/right_elbow_link/visuals/right_elbow_link/mesh_30"/>
+                    <body name="right_wrist_roll_link" pos="0.1 -0.00188791 -0.01">
+                      <inertial pos="0.0171394 -0.000537591 4.8864e-07" quat="0.411667 0.575338 -0.411094 0.574906" mass="0.085445" diaginertia="5.48211e-05 4.96646e-05 3.57798e-05"/>
+                      <joint name="right_wrist_roll_joint" range="-1.97222 1.97222" actuatorfrcrange="-25 25" axis="1 0 0" limited="true" actuatorfrclimited="true"/>
+                      <geom name="/g1_29dof_rev_1_0/right_wrist_roll_link/visuals/right_wrist_roll_link/mesh_31" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/right_wrist_roll_link/visuals/right_wrist_roll_link/mesh_31"/>
+                      <geom name="/g1_29dof_rev_1_0/right_wrist_roll_link/collisions/right_wrist_roll_link/mesh_65" type="mesh" contype="131073" conaffinity="2147352574" gap="0.1" mesh="/g1_29dof_rev_1_0/right_wrist_roll_link/collisions/right_wrist_roll_link/mesh_65"/>
+                      <body name="right_wrist_pitch_link" pos="0.038 0 0">
+                        <inertial pos="0.0229999 0.00111685 -0.00111658" quat="0.643598 0.29306 0.661352 0.250021" mass="0.48405" diaginertia="0.000430353 0.000429873 0.000164648"/>
+                        <joint name="right_wrist_pitch_joint" range="-1.61443 1.61443" actuatorfrcrange="-5 5" axis="0 1 0" limited="true" actuatorfrclimited="true"/>
+                        <geom name="/g1_29dof_rev_1_0/right_wrist_pitch_link/visuals/right_wrist_pitch_link/mesh_32" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/right_wrist_pitch_link/visuals/right_wrist_pitch_link/mesh_32"/>
+                        <body name="right_wrist_yaw_link" pos="0.046 0 0">
+                          <inertial pos="0.0708244 -0.000191745 0.00161742" quat="0.493188 0.468078 0.526295 0.510571" mass="0.254576" diaginertia="0.000646113 0.000559994 0.000147566"/>
+                          <joint name="right_wrist_yaw_joint" range="-1.61443 1.61443" actuatorfrcrange="-5 5" limited="true" actuatorfrclimited="true"/>
+                          <geom name="/g1_29dof_rev_1_0/right_wrist_yaw_link/visuals/right_wrist_yaw_link/mesh_33" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/right_wrist_yaw_link/visuals/right_wrist_yaw_link/mesh_33"/>
+                          <geom name="/g1_29dof_rev_1_0/right_wrist_yaw_link/visuals/right_rubber_hand/mesh_34" pos="0.0415 -0.00300001 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" gap="0.1" mesh="/g1_29dof_rev_1_0/right_wrist_yaw_link/visuals/right_rubber_hand/mesh_34"/>
+                          <geom name="/g1_29dof_rev_1_0/right_wrist_yaw_link/collisions/right_wrist_yaw_link/mesh_66" type="mesh" contype="262145" conaffinity="2147221502" gap="0.1" mesh="/g1_29dof_rev_1_0/right_wrist_yaw_link/collisions/right_wrist_yaw_link/mesh_66"/>
+                          <geom name="/g1_29dof_rev_1_0/right_wrist_yaw_link/collisions/right_rubber_hand/mesh_67" pos="0.0415 -0.003 0" quat="1 0 0 0" type="mesh" contype="524289" conaffinity="2146959358" gap="0.1" mesh="/g1_29dof_rev_1_0/right_wrist_yaw_link/collisions/right_rubber_hand/mesh_67"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="pelvis" body2="left_hip_pitch_link"/>
+    <exclude body1="pelvis" body2="left_hip_roll_link"/>
+    <exclude body1="pelvis" body2="left_ankle_pitch_link"/>
+    <exclude body1="pelvis" body2="right_hip_pitch_link"/>
+    <exclude body1="pelvis" body2="right_hip_roll_link"/>
+    <exclude body1="pelvis" body2="right_ankle_pitch_link"/>
+    <exclude body1="pelvis" body2="waist_yaw_link"/>
+    <exclude body1="pelvis" body2="waist_roll_link"/>
+    <exclude body1="pelvis" body2="left_shoulder_roll_link"/>
+    <exclude body1="pelvis" body2="left_elbow_link"/>
+    <exclude body1="pelvis" body2="left_wrist_pitch_link"/>
+    <exclude body1="pelvis" body2="right_shoulder_roll_link"/>
+    <exclude body1="pelvis" body2="right_elbow_link"/>
+    <exclude body1="pelvis" body2="right_wrist_pitch_link"/>
+    <exclude body1="left_hip_pitch_link" body2="left_hip_roll_link"/>
+    <exclude body1="left_hip_pitch_link" body2="left_ankle_pitch_link"/>
+    <exclude body1="left_hip_pitch_link" body2="right_hip_roll_link"/>
+    <exclude body1="left_hip_pitch_link" body2="right_ankle_pitch_link"/>
+    <exclude body1="left_hip_pitch_link" body2="waist_yaw_link"/>
+    <exclude body1="left_hip_pitch_link" body2="waist_roll_link"/>
+    <exclude body1="left_hip_pitch_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="left_hip_pitch_link" body2="left_elbow_link"/>
+    <exclude body1="left_hip_pitch_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="left_hip_pitch_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="left_hip_pitch_link" body2="right_elbow_link"/>
+    <exclude body1="left_hip_pitch_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="left_hip_roll_link" body2="left_hip_yaw_link"/>
+    <exclude body1="left_hip_roll_link" body2="left_knee_link"/>
+    <exclude body1="left_hip_roll_link" body2="left_ankle_pitch_link"/>
+    <exclude body1="left_hip_roll_link" body2="left_ankle_roll_link"/>
+    <exclude body1="left_hip_roll_link" body2="right_hip_pitch_link"/>
+    <exclude body1="left_hip_roll_link" body2="right_hip_roll_link"/>
+    <exclude body1="left_hip_roll_link" body2="right_hip_yaw_link"/>
+    <exclude body1="left_hip_roll_link" body2="right_knee_link"/>
+    <exclude body1="left_hip_roll_link" body2="right_ankle_pitch_link"/>
+    <exclude body1="left_hip_roll_link" body2="right_ankle_roll_link"/>
+    <exclude body1="left_hip_roll_link" body2="waist_yaw_link"/>
+    <exclude body1="left_hip_roll_link" body2="waist_roll_link"/>
+    <exclude body1="left_hip_roll_link" body2="torso_link"/>
+    <exclude body1="left_hip_roll_link" body2="left_shoulder_pitch_link"/>
+    <exclude body1="left_hip_roll_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="left_hip_roll_link" body2="left_shoulder_yaw_link"/>
+    <exclude body1="left_hip_roll_link" body2="left_elbow_link"/>
+    <exclude body1="left_hip_roll_link" body2="left_wrist_roll_link"/>
+    <exclude body1="left_hip_roll_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="left_hip_roll_link" body2="left_wrist_yaw_link"/>
+    <exclude body1="left_hip_roll_link" body2="right_shoulder_pitch_link"/>
+    <exclude body1="left_hip_roll_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="left_hip_roll_link" body2="right_shoulder_yaw_link"/>
+    <exclude body1="left_hip_roll_link" body2="right_elbow_link"/>
+    <exclude body1="left_hip_roll_link" body2="right_wrist_roll_link"/>
+    <exclude body1="left_hip_roll_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="left_hip_roll_link" body2="right_wrist_yaw_link"/>
+    <exclude body1="left_hip_yaw_link" body2="left_knee_link"/>
+    <exclude body1="left_hip_yaw_link" body2="left_ankle_pitch_link"/>
+    <exclude body1="left_hip_yaw_link" body2="right_hip_roll_link"/>
+    <exclude body1="left_hip_yaw_link" body2="right_ankle_pitch_link"/>
+    <exclude body1="left_hip_yaw_link" body2="waist_yaw_link"/>
+    <exclude body1="left_hip_yaw_link" body2="waist_roll_link"/>
+    <exclude body1="left_hip_yaw_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="left_hip_yaw_link" body2="left_elbow_link"/>
+    <exclude body1="left_hip_yaw_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="left_hip_yaw_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="left_hip_yaw_link" body2="right_elbow_link"/>
+    <exclude body1="left_hip_yaw_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="left_knee_link" body2="left_ankle_pitch_link"/>
+    <exclude body1="left_knee_link" body2="right_hip_roll_link"/>
+    <exclude body1="left_knee_link" body2="right_ankle_pitch_link"/>
+    <exclude body1="left_knee_link" body2="waist_yaw_link"/>
+    <exclude body1="left_knee_link" body2="waist_roll_link"/>
+    <exclude body1="left_knee_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="left_knee_link" body2="left_elbow_link"/>
+    <exclude body1="left_knee_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="left_knee_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="left_knee_link" body2="right_elbow_link"/>
+    <exclude body1="left_knee_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="left_ankle_roll_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="right_hip_pitch_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="right_hip_roll_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="right_hip_yaw_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="right_knee_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="right_ankle_pitch_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="right_ankle_roll_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="waist_yaw_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="waist_roll_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="torso_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="left_shoulder_pitch_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="left_shoulder_yaw_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="left_elbow_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="left_wrist_roll_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="left_wrist_yaw_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="right_shoulder_pitch_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="right_shoulder_yaw_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="right_elbow_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="right_wrist_roll_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="left_ankle_pitch_link" body2="right_wrist_yaw_link"/>
+    <exclude body1="left_ankle_roll_link" body2="right_hip_roll_link"/>
+    <exclude body1="left_ankle_roll_link" body2="right_ankle_pitch_link"/>
+    <exclude body1="left_ankle_roll_link" body2="waist_yaw_link"/>
+    <exclude body1="left_ankle_roll_link" body2="waist_roll_link"/>
+    <exclude body1="left_ankle_roll_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="left_ankle_roll_link" body2="left_elbow_link"/>
+    <exclude body1="left_ankle_roll_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="left_ankle_roll_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="left_ankle_roll_link" body2="right_elbow_link"/>
+    <exclude body1="left_ankle_roll_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="right_hip_pitch_link" body2="right_hip_roll_link"/>
+    <exclude body1="right_hip_pitch_link" body2="right_ankle_pitch_link"/>
+    <exclude body1="right_hip_pitch_link" body2="waist_yaw_link"/>
+    <exclude body1="right_hip_pitch_link" body2="waist_roll_link"/>
+    <exclude body1="right_hip_pitch_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="right_hip_pitch_link" body2="left_elbow_link"/>
+    <exclude body1="right_hip_pitch_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="right_hip_pitch_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="right_hip_pitch_link" body2="right_elbow_link"/>
+    <exclude body1="right_hip_pitch_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="right_hip_roll_link" body2="right_hip_yaw_link"/>
+    <exclude body1="right_hip_roll_link" body2="right_knee_link"/>
+    <exclude body1="right_hip_roll_link" body2="right_ankle_pitch_link"/>
+    <exclude body1="right_hip_roll_link" body2="right_ankle_roll_link"/>
+    <exclude body1="right_hip_roll_link" body2="waist_yaw_link"/>
+    <exclude body1="right_hip_roll_link" body2="waist_roll_link"/>
+    <exclude body1="right_hip_roll_link" body2="torso_link"/>
+    <exclude body1="right_hip_roll_link" body2="left_shoulder_pitch_link"/>
+    <exclude body1="right_hip_roll_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="right_hip_roll_link" body2="left_shoulder_yaw_link"/>
+    <exclude body1="right_hip_roll_link" body2="left_elbow_link"/>
+    <exclude body1="right_hip_roll_link" body2="left_wrist_roll_link"/>
+    <exclude body1="right_hip_roll_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="right_hip_roll_link" body2="left_wrist_yaw_link"/>
+    <exclude body1="right_hip_roll_link" body2="right_shoulder_pitch_link"/>
+    <exclude body1="right_hip_roll_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="right_hip_roll_link" body2="right_shoulder_yaw_link"/>
+    <exclude body1="right_hip_roll_link" body2="right_elbow_link"/>
+    <exclude body1="right_hip_roll_link" body2="right_wrist_roll_link"/>
+    <exclude body1="right_hip_roll_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="right_hip_roll_link" body2="right_wrist_yaw_link"/>
+    <exclude body1="right_hip_yaw_link" body2="right_knee_link"/>
+    <exclude body1="right_hip_yaw_link" body2="right_ankle_pitch_link"/>
+    <exclude body1="right_hip_yaw_link" body2="waist_yaw_link"/>
+    <exclude body1="right_hip_yaw_link" body2="waist_roll_link"/>
+    <exclude body1="right_hip_yaw_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="right_hip_yaw_link" body2="left_elbow_link"/>
+    <exclude body1="right_hip_yaw_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="right_hip_yaw_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="right_hip_yaw_link" body2="right_elbow_link"/>
+    <exclude body1="right_hip_yaw_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="right_knee_link" body2="right_ankle_pitch_link"/>
+    <exclude body1="right_knee_link" body2="waist_yaw_link"/>
+    <exclude body1="right_knee_link" body2="waist_roll_link"/>
+    <exclude body1="right_knee_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="right_knee_link" body2="left_elbow_link"/>
+    <exclude body1="right_knee_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="right_knee_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="right_knee_link" body2="right_elbow_link"/>
+    <exclude body1="right_knee_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="right_ankle_roll_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="waist_yaw_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="waist_roll_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="torso_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="left_shoulder_pitch_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="left_shoulder_yaw_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="left_elbow_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="left_wrist_roll_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="left_wrist_yaw_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="right_shoulder_pitch_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="right_shoulder_yaw_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="right_elbow_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="right_wrist_roll_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="right_ankle_pitch_link" body2="right_wrist_yaw_link"/>
+    <exclude body1="right_ankle_roll_link" body2="waist_yaw_link"/>
+    <exclude body1="right_ankle_roll_link" body2="waist_roll_link"/>
+    <exclude body1="right_ankle_roll_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="right_ankle_roll_link" body2="left_elbow_link"/>
+    <exclude body1="right_ankle_roll_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="right_ankle_roll_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="right_ankle_roll_link" body2="right_elbow_link"/>
+    <exclude body1="right_ankle_roll_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="waist_yaw_link" body2="waist_roll_link"/>
+    <exclude body1="waist_yaw_link" body2="torso_link"/>
+    <exclude body1="waist_yaw_link" body2="left_shoulder_pitch_link"/>
+    <exclude body1="waist_yaw_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="waist_yaw_link" body2="left_shoulder_yaw_link"/>
+    <exclude body1="waist_yaw_link" body2="left_elbow_link"/>
+    <exclude body1="waist_yaw_link" body2="left_wrist_roll_link"/>
+    <exclude body1="waist_yaw_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="waist_yaw_link" body2="left_wrist_yaw_link"/>
+    <exclude body1="waist_yaw_link" body2="right_shoulder_pitch_link"/>
+    <exclude body1="waist_yaw_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="waist_yaw_link" body2="right_shoulder_yaw_link"/>
+    <exclude body1="waist_yaw_link" body2="right_elbow_link"/>
+    <exclude body1="waist_yaw_link" body2="right_wrist_roll_link"/>
+    <exclude body1="waist_yaw_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="waist_yaw_link" body2="right_wrist_yaw_link"/>
+    <exclude body1="waist_roll_link" body2="torso_link"/>
+    <exclude body1="waist_roll_link" body2="left_shoulder_pitch_link"/>
+    <exclude body1="waist_roll_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="waist_roll_link" body2="left_shoulder_yaw_link"/>
+    <exclude body1="waist_roll_link" body2="left_elbow_link"/>
+    <exclude body1="waist_roll_link" body2="left_wrist_roll_link"/>
+    <exclude body1="waist_roll_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="waist_roll_link" body2="left_wrist_yaw_link"/>
+    <exclude body1="waist_roll_link" body2="right_shoulder_pitch_link"/>
+    <exclude body1="waist_roll_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="waist_roll_link" body2="right_shoulder_yaw_link"/>
+    <exclude body1="waist_roll_link" body2="right_elbow_link"/>
+    <exclude body1="waist_roll_link" body2="right_wrist_roll_link"/>
+    <exclude body1="waist_roll_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="waist_roll_link" body2="right_wrist_yaw_link"/>
+    <exclude body1="torso_link" body2="left_shoulder_pitch_link"/>
+    <exclude body1="torso_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="torso_link" body2="left_elbow_link"/>
+    <exclude body1="torso_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="torso_link" body2="right_shoulder_pitch_link"/>
+    <exclude body1="torso_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="torso_link" body2="right_elbow_link"/>
+    <exclude body1="torso_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="left_shoulder_pitch_link" body2="left_shoulder_roll_link"/>
+    <exclude body1="left_shoulder_pitch_link" body2="left_elbow_link"/>
+    <exclude body1="left_shoulder_pitch_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="left_shoulder_pitch_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="left_shoulder_pitch_link" body2="right_elbow_link"/>
+    <exclude body1="left_shoulder_pitch_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="left_shoulder_roll_link" body2="left_shoulder_yaw_link"/>
+    <exclude body1="left_shoulder_roll_link" body2="left_elbow_link"/>
+    <exclude body1="left_shoulder_roll_link" body2="left_wrist_roll_link"/>
+    <exclude body1="left_shoulder_roll_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="left_shoulder_roll_link" body2="left_wrist_yaw_link"/>
+    <exclude body1="left_shoulder_roll_link" body2="right_shoulder_pitch_link"/>
+    <exclude body1="left_shoulder_roll_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="left_shoulder_roll_link" body2="right_shoulder_yaw_link"/>
+    <exclude body1="left_shoulder_roll_link" body2="right_elbow_link"/>
+    <exclude body1="left_shoulder_roll_link" body2="right_wrist_roll_link"/>
+    <exclude body1="left_shoulder_roll_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="left_shoulder_roll_link" body2="right_wrist_yaw_link"/>
+    <exclude body1="left_shoulder_yaw_link" body2="left_elbow_link"/>
+    <exclude body1="left_shoulder_yaw_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="left_shoulder_yaw_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="left_shoulder_yaw_link" body2="right_elbow_link"/>
+    <exclude body1="left_shoulder_yaw_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="left_elbow_link" body2="left_wrist_roll_link"/>
+    <exclude body1="left_elbow_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="left_elbow_link" body2="left_wrist_yaw_link"/>
+    <exclude body1="left_elbow_link" body2="right_shoulder_pitch_link"/>
+    <exclude body1="left_elbow_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="left_elbow_link" body2="right_shoulder_yaw_link"/>
+    <exclude body1="left_elbow_link" body2="right_elbow_link"/>
+    <exclude body1="left_elbow_link" body2="right_wrist_roll_link"/>
+    <exclude body1="left_elbow_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="left_elbow_link" body2="right_wrist_yaw_link"/>
+    <exclude body1="left_wrist_roll_link" body2="left_wrist_pitch_link"/>
+    <exclude body1="left_wrist_roll_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="left_wrist_roll_link" body2="right_elbow_link"/>
+    <exclude body1="left_wrist_roll_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="left_wrist_pitch_link" body2="left_wrist_yaw_link"/>
+    <exclude body1="left_wrist_pitch_link" body2="right_shoulder_pitch_link"/>
+    <exclude body1="left_wrist_pitch_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="left_wrist_pitch_link" body2="right_shoulder_yaw_link"/>
+    <exclude body1="left_wrist_pitch_link" body2="right_elbow_link"/>
+    <exclude body1="left_wrist_pitch_link" body2="right_wrist_roll_link"/>
+    <exclude body1="left_wrist_pitch_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="left_wrist_pitch_link" body2="right_wrist_yaw_link"/>
+    <exclude body1="left_wrist_yaw_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="left_wrist_yaw_link" body2="right_elbow_link"/>
+    <exclude body1="left_wrist_yaw_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="right_shoulder_pitch_link" body2="right_shoulder_roll_link"/>
+    <exclude body1="right_shoulder_pitch_link" body2="right_elbow_link"/>
+    <exclude body1="right_shoulder_pitch_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="right_shoulder_roll_link" body2="right_shoulder_yaw_link"/>
+    <exclude body1="right_shoulder_roll_link" body2="right_elbow_link"/>
+    <exclude body1="right_shoulder_roll_link" body2="right_wrist_roll_link"/>
+    <exclude body1="right_shoulder_roll_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="right_shoulder_roll_link" body2="right_wrist_yaw_link"/>
+    <exclude body1="right_shoulder_yaw_link" body2="right_elbow_link"/>
+    <exclude body1="right_shoulder_yaw_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="right_elbow_link" body2="right_wrist_roll_link"/>
+    <exclude body1="right_elbow_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="right_elbow_link" body2="right_wrist_yaw_link"/>
+    <exclude body1="right_wrist_roll_link" body2="right_wrist_pitch_link"/>
+    <exclude body1="right_wrist_pitch_link" body2="right_wrist_yaw_link"/>
+  </contact>
+
+  <actuator>
+    <general name="left_hip_pitch_joint" joint="left_hip_pitch_joint"/>
+    <general name="left_hip_roll_joint" joint="left_hip_roll_joint"/>
+    <general name="left_hip_yaw_joint" joint="left_hip_yaw_joint"/>
+    <general name="left_knee_joint" joint="left_knee_joint"/>
+    <general name="left_ankle_pitch_joint" joint="left_ankle_pitch_joint"/>
+    <general name="left_ankle_roll_joint" joint="left_ankle_roll_joint"/>
+    <general name="right_hip_pitch_joint" joint="right_hip_pitch_joint"/>
+    <general name="right_hip_roll_joint" joint="right_hip_roll_joint"/>
+    <general name="right_hip_yaw_joint" joint="right_hip_yaw_joint"/>
+    <general name="right_knee_joint" joint="right_knee_joint"/>
+    <general name="right_ankle_pitch_joint" joint="right_ankle_pitch_joint"/>
+    <general name="right_ankle_roll_joint" joint="right_ankle_roll_joint"/>
+    <general name="waist_yaw_joint" joint="waist_yaw_joint"/>
+    <general name="waist_roll_joint" joint="waist_roll_joint"/>
+    <general name="waist_pitch_joint" joint="waist_pitch_joint"/>
+    <general name="left_shoulder_pitch_joint" joint="left_shoulder_pitch_joint"/>
+    <general name="left_shoulder_roll_joint" joint="left_shoulder_roll_joint"/>
+    <general name="left_shoulder_yaw_joint" joint="left_shoulder_yaw_joint"/>
+    <general name="left_elbow_joint" joint="left_elbow_joint"/>
+    <general name="left_wrist_roll_joint" joint="left_wrist_roll_joint"/>
+    <general name="left_wrist_pitch_joint" joint="left_wrist_pitch_joint"/>
+    <general name="left_wrist_yaw_joint" joint="left_wrist_yaw_joint"/>
+    <general name="right_shoulder_pitch_joint" joint="right_shoulder_pitch_joint"/>
+    <general name="right_shoulder_roll_joint" joint="right_shoulder_roll_joint"/>
+    <general name="right_shoulder_yaw_joint" joint="right_shoulder_yaw_joint"/>
+    <general name="right_elbow_joint" joint="right_elbow_joint"/>
+    <general name="right_wrist_roll_joint" joint="right_wrist_roll_joint"/>
+    <general name="right_wrist_pitch_joint" joint="right_wrist_pitch_joint"/>
+    <general name="right_wrist_yaw_joint" joint="right_wrist_yaw_joint"/>
+  </actuator>
+</mujoco>
