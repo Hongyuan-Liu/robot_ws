@@ -19,10 +19,11 @@ BODIES = ["root", "hand"]
 
 
 def _function_bodies(path: Path) -> dict[str, str]:
+    """两个函数的语法树（不含 docstring）：只比较代码，注释和 docstring 可以不同（提交文件不带讲解）。"""
     tree = ast.parse(path.read_text())
     cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "MotionCommand")
     return {
-        f.name: ast.dump(ast.Module(body=f.body, type_ignores=[]))
+        f.name: ast.dump(ast.Module(body=f.body[1:] if ast.get_docstring(f) else f.body, type_ignores=[]))
         for f in cls.body
         if isinstance(f, ast.FunctionDef) and f.name in FUNCTIONS
     }

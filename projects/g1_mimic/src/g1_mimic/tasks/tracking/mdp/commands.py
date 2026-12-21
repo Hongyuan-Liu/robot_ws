@@ -7,7 +7,8 @@
 - 写入状态：用 ``write_root_pose_to_sim_index`` 等 ``_index`` 接口（``write_*_state_to_sim`` 已弃用）。
 - 单位四元数的 w 在 xyzw 的第 3 位。
 
-``_adaptive_sampling`` 和 ``_update_command`` 与提交的作业文件逐字相同（tests/test_commands.py 检查）。
+``_adaptive_sampling`` 和 ``_update_command`` 的代码与提交的作业文件相同（tests/test_commands.py 检查，
+不比较注释和 docstring）。
 这两个函数只用到上面这些属性和四元数工具函数，不直接接触仿真器接口和四元数分量顺序，所以两个版本通用。
 """
 
