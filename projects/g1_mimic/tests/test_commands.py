@@ -105,3 +105,23 @@ def test_sample_start_frames_respects_start_from_first_frame(from_first):
     MotionCommand._sample_start_frames(stub, torch.tensor([1, 3]))
     expected = [0, 0, 0, 0] if from_first else [0, 7, 0, 7]
     assert stub.time_steps.tolist() == expected
+
+
+def test_loader_selects_bodies_once(tmp_path):
+    """刚体在加载时选好一次，之后每次读取都是同一个张量，不再对整段动作重新切片。"""
+    _write_motion(tmp_path / "m.npz", JOINTS, BODIES)
+    loader = MotionLoader(str(tmp_path / "m.npz"), torch.tensor([1]), "cpu", JOINTS, BODIES)
+    for name in ("body_pos_w", "body_quat_w", "body_lin_vel_w", "body_ang_vel_w"):
+        assert getattr(loader, name) is getattr(loader, name)
+    assert loader.body_quat_w.shape == (3, 1, 4)
+
+
+def test_tracked_body_ids():
+    """奖励和终止用命令的公开方法取刚体位置：None 表示全部，否则按命令的刚体顺序。"""
+    from types import SimpleNamespace
+
+    from g1_mimic.tasks.tracking.mdp.commands import MotionCommand
+
+    stub = SimpleNamespace(cfg=SimpleNamespace(body_names=["pelvis", "hand", "foot"]))
+    assert MotionCommand.tracked_body_ids(stub, None) == [0, 1, 2]
+    assert MotionCommand.tracked_body_ids(stub, ["foot", "pelvis"]) == [0, 2]

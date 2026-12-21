@@ -69,28 +69,16 @@ class MotionLoader:
         self.fps = data["fps"]
         self.joint_pos = torch.tensor(data["joint_pos"], dtype=torch.float32, device=device)
         self.joint_vel = torch.tensor(data["joint_vel"], dtype=torch.float32, device=device)
-        self._body_pos_w = torch.tensor(data["body_pos_w"], dtype=torch.float32, device=device)
-        self._body_quat_w = torch.tensor(data["body_quat_w"], dtype=torch.float32, device=device)
-        self._body_lin_vel_w = torch.tensor(data["body_lin_vel_w"], dtype=torch.float32, device=device)
-        self._body_ang_vel_w = torch.tensor(data["body_ang_vel_w"], dtype=torch.float32, device=device)
-        self._body_indexes = body_indexes
+
+        def tracked(key: str) -> torch.Tensor:
+            """只保留要跟踪的刚体：加载时选一次，训练中直接读取。"""
+            return torch.tensor(data[key], dtype=torch.float32, device=device)[:, body_indexes]
+
+        self.body_pos_w = tracked("body_pos_w")
+        self.body_quat_w = tracked("body_quat_w")
+        self.body_lin_vel_w = tracked("body_lin_vel_w")
+        self.body_ang_vel_w = tracked("body_ang_vel_w")
         self.time_step_total = self.joint_pos.shape[0]
-
-    @property
-    def body_pos_w(self) -> torch.Tensor:
-        return self._body_pos_w[:, self._body_indexes]
-
-    @property
-    def body_quat_w(self) -> torch.Tensor:
-        return self._body_quat_w[:, self._body_indexes]
-
-    @property
-    def body_lin_vel_w(self) -> torch.Tensor:
-        return self._body_lin_vel_w[:, self._body_indexes]
-
-    @property
-    def body_ang_vel_w(self) -> torch.Tensor:
-        return self._body_ang_vel_w[:, self._body_indexes]
 
 
 class MotionCommand(CommandTerm):
@@ -310,6 +298,10 @@ class MotionCommand(CommandTerm):
         self.metrics["sampling_entropy"][:] = H_norm
         self.metrics["sampling_top1_prob"][:] = pmax
         self.metrics["sampling_top1_bin"][:] = imax.float() / self.bin_count
+
+    def tracked_body_ids(self, body_names: list[str] | None) -> list[int]:
+        """body_names 在跟踪刚体列表（cfg.body_names）中的位置，供奖励和终止项选刚体；None 表示全部。"""
+        return [i for i, name in enumerate(self.cfg.body_names) if body_names is None or name in body_names]
 
     def _sample_start_frames(self, env_ids: torch.Tensor):
         """挑起始帧：训练用自适应采样；演示和评估（start_from_first_frame）从第 0 帧开始。"""

@@ -61,3 +61,15 @@ def test_play_mode_points_camera_at_motion(tmp_path):
     assert cfg.sim.default_visualizer_cfg.eye == (9.0, -8.0, 2.5)
     # visualizer_cfgs 仍是单个 Viser 配置，命令行 env.sim.visualizer_cfgs.port=8081 才能生效。
     assert cfg.sim.visualizer_cfgs.visualizer_type == "viser"
+
+
+def test_uses_backend_neutral_material_and_no_unused_sensor_options():
+    """材质用官方与后端无关的 RigidBodyMaterialBaseCfg（RigidBodyMaterialCfg 已弃用）；不开没人用的 air time。"""
+    from isaaclab.sim.spawners.materials import RigidBodyMaterialBaseCfg
+
+    from g1_mimic.tasks.tracking.env_cfg import G1MimicEnvCfg
+
+    cfg = G1MimicEnvCfg()
+    assert type(cfg.scene.terrain.physics_material) is RigidBodyMaterialBaseCfg
+    assert type(cfg.sim.physics_material) is RigidBodyMaterialBaseCfg
+    assert not cfg.scene.contact_forces.track_air_time

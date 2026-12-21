@@ -8,8 +8,6 @@ import torch
 
 from isaaclab.utils.math import quat_apply_inverse
 
-from .rewards import _body_indexes
-
 if TYPE_CHECKING:
     from isaaclab.envs import ManagerBasedRLEnv
 
@@ -36,6 +34,6 @@ def bad_motion_body_pos_z_only(
 ) -> torch.Tensor:
     """任一指定刚体（如手、脚）的高度与对齐后的参考相差超过 threshold（m）。"""
     command: MotionCommand = env.command_manager.get_term(command_name)
-    ids = _body_indexes(command, body_names)
+    ids = command.tracked_body_ids(body_names)
     error = torch.abs(command.body_pos_relative_w[:, ids, -1] - command.robot_body_pos_w[:, ids, -1])
     return torch.any(error > threshold, dim=-1)
