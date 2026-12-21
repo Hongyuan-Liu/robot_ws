@@ -9,7 +9,7 @@
 | 文档 | 内容 |
 | --- | --- |
 | [实现过程](docs/实现过程.md) | BeyondMimic 原理、两个函数逐步讲解、2.x → 3.0 的改动、数据流程、训练曲线解读、遇到的问题 |
-| 作业指南（`docs/lessons/实践9_作业指南.md`，仓库根目录下） | 按步骤完成作业：准备、作业一测试、动作生成、训练、提交清单 |
+| 作业指南（`docs/lessons/6/实践9_作业指南.md`，仓库根目录下） | 按步骤完成作业：准备、作业一测试、动作生成、训练、提交清单 |
 
 ## 安装
 
@@ -30,7 +30,7 @@ Pascal 显卡的兼容设置在导入 `g1_mimic` 时自动应用（[warp_compat.
 脚本都在 [scripts/](scripts)，内部直接使用工程的 `.venv`，可以在任意目录运行；末尾追加的官方参数会覆盖默认值。以下在工程目录下执行：
 
 ```bash
-scripts/motion_from_course_npz.sh ../../docs/lessons/实践9/dance1_subject2.npz motions/dance1_subject2.csv  # 课程 npz → csv
+scripts/motion_from_course_npz.sh ../../docs/lessons/6/实践9/dance1_subject2.npz motions/dance1_subject2.csv  # 课程 npz → csv
 scripts/csv_to_npz.sh -f motions/dance1_subject2.csv --input_fps 50  # csv → 训练用 npz（仿真重放）
 scripts/train.sh                     # 单卡训练：4096 个环境、20000 轮
 scripts/train_multigpu.sh            # 3 卡训练（GPU 0,1,2）：每卡 4096 个环境、6700 轮

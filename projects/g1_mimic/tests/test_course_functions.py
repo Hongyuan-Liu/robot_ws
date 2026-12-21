@@ -1,6 +1,6 @@
 """作业一两个函数的补充测试：课程测试没覆盖的边界情况。
 
-复用课程测试里的替身环境（Isaac Lab 2.x 接口的模拟），对提交文件 submission/P1_commands_todo.py 运行。
+复用课程测试里的替身环境（Isaac Lab 2.x 接口的模拟），对提交文件 docs/lessons/6/submission/P1_commands_todo.py 运行。
 课程材料不在仓库里，缺少时整个文件跳过。
 """
 
@@ -14,8 +14,9 @@ import pytest
 import torch
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
-COURSE_DIR = PROJECT_DIR.parents[1] / "docs/lessons/实践9"
-SUBMISSION = PROJECT_DIR / "submission/P1_commands_todo.py"
+LESSON_DIR = PROJECT_DIR.parents[1] / "docs/lessons/6"
+COURSE_DIR = LESSON_DIR / "实践9"
+SUBMISSION = LESSON_DIR / "submission/P1_commands_todo.py"
 
 if not (COURSE_DIR / "bymic_commands_isaaclab_test.py").is_file() or not SUBMISSION.is_file():
     pytest.skip("课程材料或提交文件不存在", allow_module_level=True)

@@ -13,7 +13,7 @@ import pytest
 from g1_mimic.motion.course_npz import PHYSX_BODY_NAMES
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
-COURSE_NPZ = PROJECT_DIR.parents[1] / "docs/lessons/实践9/dance1_subject2.npz"
+COURSE_NPZ = PROJECT_DIR.parents[1] / "docs/lessons/6/实践9/dance1_subject2.npz"
 CSV = PROJECT_DIR / "motions/dance1_subject2.csv"
 
 pytestmark = pytest.mark.gpu

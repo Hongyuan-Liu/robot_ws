@@ -11,7 +11,7 @@ from g1_mimic.tasks.tracking.mdp.commands import MotionLoader
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 COMMANDS = PROJECT_DIR / "src/g1_mimic/tasks/tracking/mdp/commands.py"
-SUBMISSION = PROJECT_DIR / "submission/P1_commands_todo.py"
+SUBMISSION = PROJECT_DIR.parents[1] / "docs/lessons/6/submission/P1_commands_todo.py"
 FUNCTIONS = ("_adaptive_sampling", "_update_command")
 
 JOINTS = ["a_joint", "b_joint", "c_joint"]

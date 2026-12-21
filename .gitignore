@@ -10,4 +10,6 @@ projects/g1_locomotion/logs/
 
 # 课程材料（深蓝学院，版权归课程方）不入库，只提交自己写的作业指南
 docs/lessons/*
-!docs/lessons/实践9_作业指南.md
+!docs/lessons/6/
+docs/lessons/6/*
+!docs/lessons/6/实践9_作业指南.md
