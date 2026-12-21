@@ -89,3 +89,19 @@ def test_randomize_joint_default_pos_shifts_default_and_action_offset():
     assert torch.equal(default, action._offset)
     assert torch.all(default[[0, 2]] == 0)
     assert torch.all(default[[1, 3]].abs() <= 0.01) and torch.any(default[[1, 3]] != 0)
+
+
+@pytest.mark.parametrize("from_first", [True, False])
+def test_sample_start_frames_respects_start_from_first_frame(from_first):
+    """演示和评估要从第 0 帧看整段动作；训练仍用自适应采样的起点。"""
+    from types import SimpleNamespace
+
+    from g1_mimic.tasks.tracking.mdp.commands import MotionCommand
+
+    stub = SimpleNamespace(
+        cfg=SimpleNamespace(start_from_first_frame=from_first), time_steps=torch.zeros(4, dtype=torch.long)
+    )
+    stub._adaptive_sampling = lambda env_ids: stub.time_steps.__setitem__(env_ids, 7)
+    MotionCommand._sample_start_frames(stub, torch.tensor([1, 3]))
+    expected = [0, 0, 0, 0] if from_first else [0, 7, 0, 7]
+    assert stub.time_steps.tolist() == expected

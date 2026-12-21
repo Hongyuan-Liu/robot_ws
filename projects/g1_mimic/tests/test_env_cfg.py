@@ -41,7 +41,7 @@ def test_agent_cfg_values():
 
 
 def test_play_mode_points_camera_at_motion(tmp_path):
-    """动作不在原点附近（课程舞蹈在 (6, -4.5) 一带），演示时相机要对准动作的水平中心。"""
+    """演示从第 0 帧开始；动作不在原点附近（课程舞蹈在 (6, -4.5) 一带），相机要对准动作的水平中心。"""
     import numpy as np
 
     from g1_mimic.tasks.tracking.env_cfg import G1MimicEnvCfg
@@ -55,6 +55,7 @@ def test_play_mode_points_camera_at_motion(tmp_path):
     cfg.play_mode()
     assert cfg.scene.num_envs == 1
     assert cfg.events.push_robot is None
+    assert cfg.commands.motion.start_from_first_frame  # 从舞蹈开头播放，训练时为 False
     # 相机写在官方的 default_visualizer_cfg 里：--viz 选中的任何查看器（含录像用的 newton_gl）都会用它。
     assert cfg.sim.default_visualizer_cfg.lookat == (6.0, -5.0, 0.8)
     assert cfg.sim.default_visualizer_cfg.eye == (9.0, -8.0, 2.5)

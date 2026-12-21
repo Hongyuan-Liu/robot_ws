@@ -35,6 +35,7 @@ scripts/csv_to_npz.sh -f motions/dance1_subject2.csv --input_fps 50  # csv → �
 scripts/train.sh                     # 单卡训练：4096 个环境、20000 轮
 scripts/train_multigpu.sh            # 3 卡训练（GPU 0,1,2）：每卡 4096 个环境、6700 轮
 scripts/play.sh                      # 演示最新检查点，Viser 浏览器查看（默认端口 8080）
+scripts/evaluate.sh                  # 完整播放评估：32 个机器人从第 0 帧播完整段动作，统计跳完的个数
 ```
 
 续训：`scripts/train_multigpu.sh --checkpoint latest --max_iterations 3000 --run_name continued`。长时间训练放在 tmux 会话里运行。
@@ -44,6 +45,7 @@ scripts/play.sh                      # 演示最新检查点，Viser 浏览器�
 ```text
 src/g1_mimic/
 ├── warp_compat.py                 # Pascal 兼容设置，导入包时自动生效
+├── evaluation.py                  # 完整播放评估（官方 play 的 --external_callback 回调）
 ├── assets/g1.py                   # G1 机器人配置、电机参数、动作缩放
 ├── motion/
 │   ├── course_npz.py              # 课程 npz → csv

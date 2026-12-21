@@ -311,13 +311,19 @@ class MotionCommand(CommandTerm):
         self.metrics["sampling_top1_prob"][:] = pmax
         self.metrics["sampling_top1_bin"][:] = imax.float() / self.bin_count
 
+    def _sample_start_frames(self, env_ids: torch.Tensor):
+        """挑起始帧：训练用自适应采样；演示和评估（start_from_first_frame）从第 0 帧开始。"""
+        self._adaptive_sampling(env_ids)
+        if self.cfg.start_from_first_frame:
+            self.time_steps[env_ids] = 0
+
     def _resample_command(self, env_ids: Sequence[int] | slice):
         # 3.0 全部重置时传入 slice(None)；转成索引张量，下面的函数按张量索引处理。
         if isinstance(env_ids, slice):
             env_ids = torch.arange(self.num_envs, device=self.device)[env_ids]
         if len(env_ids) == 0:
             return
-        self._adaptive_sampling(env_ids)
+        self._sample_start_frames(env_ids)
 
         root_pos = self.body_pos_w[:, 0].clone()
         root_ori = self.body_quat_w[:, 0].clone()
@@ -471,6 +477,9 @@ class MotionCommandCfg(CommandTermCfg):
     adaptive_lambda: float = 0.8
     adaptive_uniform_ratio: float = 0.1
     adaptive_alpha: float = 0.001
+
+    start_from_first_frame: bool = False
+    """为 True 时每次重置都从第 0 帧开始（演示和评估用）；训练保持 False，起点由自适应采样决定。"""
 
     anchor_visualizer_cfg: VisualizationMarkersCfg = FRAME_MARKER_CFG.replace(prim_path="/Visuals/Command/pose")
     anchor_visualizer_cfg.markers["frame"].scale = (0.2, 0.2, 0.2)
