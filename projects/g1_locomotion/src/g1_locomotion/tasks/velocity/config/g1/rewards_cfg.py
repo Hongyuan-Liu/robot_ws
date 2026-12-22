@@ -1,4 +1,4 @@
-"""奖励：19 项，函数和权重与宇树相同。
+"""奖励：19 项，函数和权重与宇树相同，只有 track_yaw 的权重取官方 Isaac Lab G1 平地任务的 1.0（宇树为 0.5）。
 
 每步总奖励 = Σ（函数返回值 × weight）× 环境步长 0.02 s；各函数返回非负值，负权重即惩罚。
 """
@@ -32,9 +32,9 @@ class RewardsCfg:
         weight=1.0,
         params={"command_name": "base_velocity", "std": 0.5, "asset_cfg": SceneEntityCfg("robot")},
     )
-    track_yaw = RewardTermCfg(
+    track_yaw = RewardTermCfg(  # 权重 1.0：宇树的 0.5 时转向奖励太弱，原地转向学不会
         func=mdp.track_ang_vel_z_exp,
-        weight=0.5,
+        weight=1.0,
         params={"command_name": "base_velocity", "std": 0.5},
     )
     alive = RewardTermCfg(func=mdp.is_alive, weight=0.15)  # 未失败即为 1，超时不算失败

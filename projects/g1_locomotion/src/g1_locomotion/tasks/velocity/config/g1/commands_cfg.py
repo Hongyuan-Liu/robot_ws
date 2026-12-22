@@ -11,7 +11,7 @@ class VelocityCommandCfg(mdp.UniformVelocityCommandCfg):
     limit_ranges: mdp.UniformVelocityCommandCfg.Ranges = mdp.UniformVelocityCommandCfg.Ranges(
         lin_vel_x=(-0.5, 1.0),  # m/s
         lin_vel_y=(-0.3, 0.3),  # m/s
-        ang_vel_z=(-0.2, 0.2),  # rad/s；课程不扩大转向，只有演示模式会用到这个上限
+        ang_vel_z=(-1.0, 1.0),  # rad/s；转向不参与课程，训练一开始就用这个范围
     )
 
 
@@ -24,9 +24,10 @@ class CommandsCfg:
         heading_command=False,  # 直接采样转向角速度，不用目标朝向
         rel_heading_envs=1.0,  # heading_command=False 时不生效
         debug_vis=True,
-        ranges=mdp.UniformVelocityCommandCfg.Ranges(  # 训练初始范围，由速度课程逐步扩大
+        ranges=mdp.UniformVelocityCommandCfg.Ranges(  # 训练初始范围：线速度由速度课程逐步扩大
             lin_vel_x=(-0.1, 0.1),
             lin_vel_y=(-0.1, 0.1),
-            ang_vel_z=(-0.1, 0.1),
+            # 转向直接用完整范围，取官方 Isaac Lab G1 平地任务的值；原先 ±0.1 时原地转向没学会
+            ang_vel_z=(-1.0, 1.0),
         ),
     )
