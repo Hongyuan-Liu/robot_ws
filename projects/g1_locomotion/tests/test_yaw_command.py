@@ -16,3 +16,9 @@ def test_yaw_reward_matches_official_g1_flat():
     track_yaw = G1VelocityEnvCfg().rewards.track_yaw
     assert track_yaw.weight == 1.0
     assert track_yaw.params["std"] == 0.5
+
+
+def test_standing_envs_raised_for_full_yaw_range():
+    # 转向练满 ±1.0 后，零命令附近几乎都是要踏步转身的样本；2% 的站立环境不够，
+    # 训练后期零命令会变成原地踏步并前漂（见 docs/训练结果.md）。
+    assert G1VelocityEnvCfg().commands.base_velocity.rel_standing_envs == 0.1

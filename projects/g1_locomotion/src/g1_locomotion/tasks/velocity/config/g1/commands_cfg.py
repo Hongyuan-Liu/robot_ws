@@ -20,7 +20,9 @@ class CommandsCfg:
     base_velocity = VelocityCommandCfg(
         asset_name="robot",
         resampling_time_range=(10.0, 10.0),  # 每 10 s 换一次目标，回合重置时也会换
-        rel_standing_envs=0.02,  # 2% 的概率目标为 0，练习原地站立
+        # 10% 的概率目标为 0，练习原地站立。官方和宇树是 2%；转向练满 ±1.0 后零命令附近几乎都要
+        # 踏步转身，2% 时训练后期零命令会变成原地踏步并前漂
+        rel_standing_envs=0.1,
         heading_command=False,  # 直接采样转向角速度，不用目标朝向
         rel_heading_envs=1.0,  # heading_command=False 时不生效
         debug_vis=True,
