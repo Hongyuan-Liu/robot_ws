@@ -38,6 +38,7 @@ scripts/train.sh                                 # 单卡训练：4096 个环境
 scripts/train_multigpu.sh --max_iterations 15000 # 3 卡训练（GPU 0,1,2）
 scripts/play.sh                                  # 演示最新检查点（PyTorch），Viser 浏览器查看
 scripts/evaluate.sh --eval_command 0.5 0 0       # 定量评估最新检查点
+scripts/evaluate_robust.sh                       # 鲁棒性评估：9 个命令 + 命令切换，带推扰和噪声
 scripts/export.sh                                # 把最新检查点导出为部署包，供 sim2sim / 实机
 scripts/deploy.sh                                # 部署回放：在 Isaac Lab 里运行导出的部署包
 ```
