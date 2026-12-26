@@ -1,5 +1,5 @@
 """奖励：19 项，函数和权重与宇树相同，只有两处不同：track_yaw 的权重取官方 Isaac Lab G1 平地任务的 1.0（宇树为 0.5）；
-track_linear 和 track_yaw 的 std 为 0.25（宇树和官方为 0.5）。
+track_linear 的 std 为 0.25（宇树和官方为 0.5）。
 
 每步总奖励 = Σ（函数返回值 × weight）× 环境步长 0.02 s；各函数返回非负值，负权重即惩罚。
 """
@@ -37,8 +37,7 @@ class RewardsCfg:
     track_yaw = RewardTermCfg(  # 权重 1.0：宇树的 0.5 时转向奖励太弱，原地转向学不会
         func=mdp.track_ang_vel_z_exp,
         weight=1.0,
-        # std 0.25，与 track_linear 一致：只收紧线速度时，原地转 0.4 rad/s 完全不转奖励还有 0.53，死区扩大到 ±0.4
-        params={"command_name": "base_velocity", "std": 0.25},
+        params={"command_name": "base_velocity", "std": 0.5},
     )
     alive = RewardTermCfg(func=mdp.is_alive, weight=0.15)  # 未失败即为 1，超时不算失败
 

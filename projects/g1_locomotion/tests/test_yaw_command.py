@@ -12,8 +12,10 @@ def test_yaw_command_range_matches_official_g1_flat():
     assert cmd.limit_ranges.ang_vel_z == (-1.0, 1.0)
 
 
-def test_yaw_reward_weight_matches_official_g1_flat():
-    assert G1VelocityEnvCfg().rewards.track_yaw.weight == 1.0
+def test_yaw_reward_matches_official_g1_flat():
+    track_yaw = G1VelocityEnvCfg().rewards.track_yaw
+    assert track_yaw.weight == 1.0
+    assert track_yaw.params["std"] == 0.5
 
 
 def test_standing_envs_raised_for_full_yaw_range():
