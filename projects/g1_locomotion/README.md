@@ -2,17 +2,17 @@
 
 宇树 G1 29 自由度平地速度跟踪。基于 Isaac Lab v3.0.0（kit-less）、**Newton + MuJoCo-Warp** 物理和 RSL-RL PPO，采用 Manager-based 工作流，训练行为以宇树官方 `unitree_rl_lab` 为基准。
 
-移植自 [isaaclab_ws v1.0](https://gitee.com/lhy-2026-code/isaaclab_ws/tree/v1.0/projects/g1_locomotion)：原版用 Isaac Sim 的 PhysX，本机 GTX 1080 Ti（Pascal）跑不了 Isaac Sim，所以改用 Newton 后端。奖励、观测、动作、命令、终止、课程和 PPO 配置都没改。
+移植自 [isaaclab_ws v1.0](https://gitee.com/lhy-2026-code/isaaclab_ws/tree/v1.0/projects/g1_locomotion)：原版用 Isaac Sim 的 PhysX，本机 GTX 1080 Ti（Pascal）跑不了 Isaac Sim，所以改用 Newton 后端。移植时奖励、观测、动作、命令、终止、课程和 PPO 配置都没改；之后根据训练中发现的问题改了四处任务设置（转向范围、转向奖励权重、站立环境比例、线速度跟踪的 std），见[任务设计与宇树对照](docs/任务设计与宇树对照.md#2-与宇树不同的任务设置)。
 
 ## 文档
 
 | 文档 | 内容 |
 | --- | --- |
 | [使用说明](docs/使用说明.md) | 训练、续训、多卡、演示、评估、导出（含导出文件说明）、部署回放、查看器、录视频 |
-| [训练结果](docs/训练结果.md) | 物理参数实测、与 PhysX 的对照、3 卡 15000 轮训练（转向修正前后）及评估结果 |
+| [训练结果](docs/训练结果.md) | 各次训练一览、每次的配置和评估数据，以及物理参数实测、与 PhysX 的对照 |
 | [训练问题记录](docs/训练问题记录.md) | 训练和评估中遇到的问题：现象、分析、解决方法和改进结果 |
 | [工程职责与运行](docs/工程职责与运行.md) | 代码组织：各配置文件的职责，训练入口如何把它们串起来 |
-| [任务设计与宇树对照](docs/任务设计与宇树对照.md) | 观测、奖励、课程等任务细节与宇树实现的对照 |
+| [任务设计与宇树对照](docs/任务设计与宇树对照.md) | 观测、奖励、课程等任务细节与宇树实现的对照，以及与宇树不同的四处任务设置 |
 | [移植修改记录](docs/移植修改记录.md) | 相对 v1.0 改了什么、为什么改，以及已知限制 |
 | [sim2sim](../sim2sim/README.md) | 在 CPU 版 MuJoCo 4.2 中运行导出的策略（独立工程，各项目共用） |
 
@@ -25,7 +25,7 @@ cd robot_ws/projects/g1_locomotion
 uv sync                               # 创建本工程的 .venv，首次约 3 分钟
 source .venv/bin/activate
 isaaclab list_envs | grep G1Locomotion
-python -m unittest discover -s tests  # 3 个检查，改配置或升级 Isaac Lab 后自查
+pytest                                # 13 个检查，改配置或升级 Isaac Lab 后自查
 ```
 
 Pascal 显卡的兼容设置在导入 `g1_locomotion` 时自动应用（[warp_compat.py](src/g1_locomotion/warp_compat.py)），不需要手动配置。

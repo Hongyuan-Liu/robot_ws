@@ -37,6 +37,7 @@ class RewardsCfg:
     track_yaw = RewardTermCfg(  # 权重 1.0：宇树的 0.5 时转向奖励太弱，原地转向学不会
         func=mdp.track_ang_vel_z_exp,
         weight=1.0,
+        # std 保持 0.5：试过与 track_linear 一样收紧到 0.25，原地转向死区反而扩大到 ±0.5 rad/s
         params={"command_name": "base_velocity", "std": 0.5},
     )
     alive = RewardTermCfg(func=mdp.is_alive, weight=0.15)  # 未失败即为 1，超时不算失败
